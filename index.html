@@ -533,6 +533,8 @@ body.uiWeg #bovenbalk, body.uiWeg #onderbalk, body.uiWeg #zijbalk, body.uiWeg #s
           <p>Verloopstift en verloopvul gebruiken het actieve verloop (onder Stiften of Vullen): elk verloop heeft zijn eigen kleuren en er zijn zes stijlen. Zonder gekozen kleuren lopen ze vanaf de actieve kleur door het palet.</p>
           <p>Vullen over lagen: zet je lijnlaag via het laagmenu als referentie, dan begrenzen alleen die lijnen het vullen, op welke laag je ook werkt. Zonder referentie onthoudt de app elk glitter- of verloopvlak (ook op andere lagen), zodat een tik erin het hele vlak opnieuw vult.</p>
           <p>Exporteren (Acties › Delen): kies wat (hele kleed, selectie, per laag), het formaat en de maat; tik op Maak bestand en daarna op Delen. Meer bestanden tegelijk komen als één zip.</p>
+          <p>PSD met lagen is voor Photoshop, Photopea en Affinity: lagen, namen, maat en kleurnummers gaan mee, ook weer terug. Dekking wordt een raster van echte gaten, dus er ontstaan nooit mengkleuren. Teken in een ander programma met het potlood, niet met een zacht penseel. Je kleed in de galerij blijft het origineel: patronen, verlopen en het vulgeheugen passen niet in een PSD.</p>
+          <p>Op de Mac: sleep een bestand op het venster om het te openen (⌥ erbij = als laag). ⌘S bewaart als PSD, daarna steeds in hetzelfde bestand; ⇧⌘S kiest een nieuw bestand.</p>
           <p>PNG geïndexeerd is het standaardformaat voor het TextielLab: elk rasterpunt is een kleurnummer, het palet staat in kleurvolgorde in het bestand en de maat in cm zit erin. Importeer je zo'n bestand weer (Galerij › Importeer voor een nieuw kleed, Acties › Toevoegen › Afbeelding als laag), dan komen kleurnummers, palet en dichtheid ongewijzigd terug. BMP 8 bits is hetzelfde zonder compressie, voor weefsoftware die geen PNG leest; ook dat leest de app weer in. "Per kleur" geeft per gebruikte kleur een doorzichtige PNG (in kleur of zwart, voor zeefdruk en maskers). Elke zip bevat ook de kleurenlijst: per kleur punten, procent en cm² als CSV, JSON en GPL-palet; die lijst is ook los te exporteren. SVG geeft per kleur een vectorpad dat de rasterpunten exact volgt, met de maat in mm: voor vinyl- en lasersnijden, plotters en drukwerk op elke grootte. PDF op ware grootte (of 1:2, 1:5, 1:10) is om te printen bij een copyshop of op een plotter; het palet en de kleurnummers zitten erin, de blokken blijven scherp.</p>
           <p>Tekst (de T in de bovenbalk, of Acties › Toevoegen › Tekst…): typ een tekst, kies een lettertype van het apparaat of laad een eigen lettertype (ttf, otf, woff; het wordt bewaard), zet de hoogte in rasterpunten en de dikte (dun, normaal, dik). De letters worden hard afgekapt tot rasterpunten in de actieve kleur en komen als eigen laag zwevend op het doek: verplaats, schaal of draai, dan Klaar.</p>
           <p>Voor het getouw (bij PNG en BMP van het hele kleed of een selectie): "dichtheid anders" rekent het ontwerp om naar een andere dichtheid, ook ongelijk in breedte en hoogte (bijvoorbeeld 14 × 12 per cm), met naaste buur of de meerderheid per blok. "Stroken" deelt een breed kleed op in panelen van hooguit zoveel cm met overlap, elk een eigen bestand; de snijlijnen staan in panelen.csv en in de kleurenlijst. Dit is rekenwerk op rasterpunten, geen weefsimulatie.</p>
@@ -544,7 +546,7 @@ body.uiWeg #bovenbalk, body.uiWeg #onderbalk, body.uiWeg #zijbalk, body.uiWeg #s
           <p><b>Lagen</b></p>
           <p>Dekking van een laag is ook een weefraster. Alpha-slot: alleen tekenen waar de laag al iets heeft.</p>
           <p><b>Toetsenbord</b></p>
-          <p>B stift · E gum · G vullen · S selectie · V transformeer · T tekst · I pipet · H hand · spatie ingedrukt = schuiven · L lagen · C kleuren · [ ] dikte · X spiegel · ⌘Z ongedaan · ⇧⌘Z opnieuw · ⌘C/⌘X/⌘V kopiëren/knippen/plakken · ⇧⌘C zichtbaar beeld kopiëren · ⌘A alles · ⌘D opheffen · ⇧⌘I omkeren · ⌫ wissen · ⌘0 passend · ⌘1 100% · ⌘+ ⌘− zoomen · bij transformeren: pijltjes verplaatsen (⇧ = 10), Enter klaar, Esc annuleren</p>
+          <p>B stift · E gum · G vullen · S selectie · V transformeer · T tekst · I pipet · H hand · spatie ingedrukt = schuiven · L lagen · C kleuren · [ ] dikte · X spiegel · ⌘Z ongedaan · ⇧⌘Z opnieuw · ⌘S bewaar als PSD · ⌘O open · ⌘E exporteer · ⌘C/⌘X/⌘V kopiëren/knippen/plakken · ⇧⌘C zichtbaar beeld kopiëren · ⌘A alles · ⌘D opheffen · ⇧⌘I omkeren · ⌫ wissen · ⌘0 passend · ⌘1 100% · ⌘+ ⌘− zoomen · bij transformeren: pijltjes verplaatsen (⇧ = 10), Enter klaar, Esc annuleren</p>
           <p><b>Foutlog</b></p>
           <p>Gaat er iets mis, dan komt het hier terecht: <span id="foutlogInfo">geen meldingen</span>.
             <button class="knop" id="kFoutlogDelen">Foutlog delen</button> <button class="knop" id="kFoutlogWissen">Wissen</button></p>
@@ -573,7 +575,7 @@ body.uiWeg #bovenbalk, body.uiWeg #onderbalk, body.uiWeg #zijbalk, body.uiWeg #s
   <div id="dialoog"><div id="dialoogVenster" role="dialog"></div></div>
   <div id="toast"></div>
   <div id="pipetFlits"></div>
-  <input type="file" id="bestandInvoer" accept="image/png,image/gif,image/bmp,image/jpeg,image/webp,application/json,.json,.bmp" style="display:none">
+  <input type="file" id="bestandInvoer" accept="image/png,image/gif,image/bmp,image/jpeg,image/webp,image/vnd.adobe.photoshop,application/json,.json,.bmp,.psd" style="display:none">
 </div>
 
 <script>
@@ -586,7 +588,7 @@ const PXCM_STANDAARD = 14;        // Koens werkresolutie: ±14 rasterpunten per 
 const MAX_PX = 16e6;              // iPad Safari kan geen canvas boven ±16,7 miljoen px aan
 const MAX_ZIJDE = 9000;           // langste zijde in rasterpunten
 const UNDO_BUDGET = 200e6;        // geheugen voor ongedaan-stappen (bytes)
-const APP_VERSIE = '1.4';
+const APP_VERSIE = '1.5';
 const APP_NAAM = 'PAINT 3K';
 
 const BAYER = (()=>{
@@ -3070,13 +3072,17 @@ function haalCommit(){
 
 document.addEventListener('keydown', e=>{
   if(!doc) return;
+  if(e.key==='Escape' && el('dialoog').classList.contains('open')){ e.preventDefault(); dialoogSluit(); return; }
   const doel = e.target;
   if(doel && (doel.tagName==='INPUT' || doel.tagName==='TEXTAREA' || doel.isContentEditable)) return;
   if(el('dialoog').classList.contains('open')) return;
   const cmd = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
-  if(k===' '){ spatie = true; e.preventDefault(); return; }
+  if(k===' '){ spatie = true; muisVorm(); e.preventDefault(); return; }
   if(cmd){
     if(haal) return;
+    if(k==='s'){ e.preventDefault(); bewaarPsd(e.shiftKey); return; }
+    if(k==='o'){ e.preventDefault(); openKiezer(); return; }
+    if(k==='e'){ e.preventDefault(); exportDialoog(); return; }
     if(k==='z' && !e.shiftKey){ e.preventDefault(); ongedaan(); }
     else if(k==='z' || k==='y'){ e.preventDefault(); opnieuw(); }
     else if(k==='c'){ e.preventDefault(); kopieer(e.shiftKey); }
@@ -3122,7 +3128,7 @@ document.addEventListener('keydown', e=>{
   }
   e.preventDefault();
 });
-document.addEventListener('keyup', e=>{ if(e.key===' ') spatie = false; });
+document.addEventListener('keyup', e=>{ if(e.key===' '){ spatie = false; muisVorm(); } });
 
 let toastTimer = null;
 function toast(tekst, lang){
@@ -3191,6 +3197,7 @@ el('stZoom').addEventListener('click', ()=>{ if(Math.abs(zicht.schaal-1)<0.01) p
 let zoomKlik = 0;
 
 function knoppenBij(){
+  muisVorm();
   if(!doc) return;
   document.querySelectorAll('.tb[data-tool]').forEach(b=>b.classList.toggle('actief', b.dataset.tool===inst.tool));
   document.querySelectorAll('.tb[data-paneel]').forEach(b=>b.classList.toggle('actief', b.dataset.paneel===paneelActief));
@@ -4605,7 +4612,7 @@ async function galerijToon(){
   lijst.sort((a,b)=>(b.gewijzigd||0)-(a.gewijzigd||0));
   const vak = el('galerijLijst');
   vak.innerHTML = '';
-  if(!lijst.length) vak.appendChild(maak('div', 'leegmelding', 'Nog geen kleden. Tik op "Nieuw kleed" om te beginnen, of importeer een PNG of projectbestand.'));
+  if(!lijst.length) vak.appendChild(maak('div', 'leegmelding', 'Nog geen kleden. Tik op "Nieuw kleed" om te beginnen, of importeer een PNG, PSD of projectbestand.'));
   for(const it of lijst){
     const k = maak('div', 'kaart');
     const th = maak('div', 'thumb');
@@ -4754,18 +4761,25 @@ function deelOfDownload(bestanden){
   });
 }
 async function importAlles(o){
-  const bestaand = new Set((await galerijLijst()).map(i=>i.id));
-  let n = 0, over = 0;
+  if(doc) await bewaarNu(true);
+  const bestaand = new Map((await galerijLijst()).map(i=>[i.id, i]));
+  let n = 0, over = 0, nieuwer = 0;
   for(const k of (o.kleden||[])){
     try{
+      const oud = k.id && bestaand.get(k.id);
+      if(oud && (k.gewijzigd||0) <= (oud.gewijzigd||0)){ over++; continue; }
       const d = projectNaarDoc(k, k.naam||'kleed');
-      if(k.id && bestaand.has(k.id)){ over++; continue; }
+      if(oud){                                        // nieuwere versie van een ander apparaat: vervang, maar houd de oude als kopie
+        const r = await dbDoe('docs', 'readonly', s=>s.get(k.id));
+        if(r){ const v = recordNaarDoc(r); v.id = k.id+'-vorig'; v.naam = r.naam+' (vorige versie)'; await bewaarDocRecord(v); }
+      }
       if(k.id) d.id = k.id;
       d.gemaakt = k.gemaakt||Date.now(); d.gewijzigd = k.gewijzigd||Date.now();
-      await bewaarDocRecord(d); n++;
+      await bewaarDocRecord(d); if(oud) nieuwer++; else n++;
+      if(doc && doc.id===d.id) zetDoc(d);
     }catch(e){}
   }
-  toast(n+' kleden teruggezet'+(over ? ', '+over+' stonden er al' : ''), true);
+  toast(n+' nieuw, '+nieuwer+' bijgewerkt, '+over+' ongewijzigd', true);
   if(!doc) galerijToon();
 }
 function projectJson(d){
@@ -4792,9 +4806,7 @@ el('bestandInvoer').addEventListener('change', ()=>{
   const f = el('bestandInvoer').files[0];
   el('bestandInvoer').value = '';
   if(!f) return;
-  if(bestandModus==='font'){ bestandModus = null; laadFontBestand(f); return; }
-  if(f.type==='application/json' || /\.json$/i.test(f.name)){ importProjectBestand(f); return; }
-  importGeindexeerd(f).then(r=>{ if(r!==true) importAfbeeldingBestand(f, r && r.pxcm); }).catch(()=>importAfbeeldingBestand(f));
+  openBestand(f, bestandModus, null);
 });
 
 async function importGeindexeerd(f){
@@ -5559,10 +5571,336 @@ async function exportGetouw(o, r, naam, voortgang, geannuleerd){
   return {blob: await maakZip(bestanden), naam:naam+sel+'_panelen.zip'};
 }
 
+// ===== PSD lezen en schrijven =====
+// Elke laag blijft kleurnummers. In een PSD staan RGB-waarden, dus het palet reist mee als XMP (p3k:data)
+// en bij het lezen gaat elke RGB-waarde terug naar zijn kleurnummer. Nooit mengen, nooit gladstrijken.
+const PSD_XMP_NS = 'https://koentaselaar.github.io/weefstudio/psd/1.0/';
+const PSD_AANPASSING = new Set(['levl','curv','hue ','hue2','blnc','brit','mixr','post','thrs','nvrt','grdm','expA','vibA','phfl','blwh','selc','clrL']);
+
+function psdPaletUniek(palet){      // gelijke kleuren krijgen 1 stap verschil, anders zijn ze in RGB niet uit elkaar te houden
+  const bezet = new Set(palet.map(h=>parseInt(h.slice(1), 16))), gezien = new Set(), uit = [];
+  for(const hex of palet){
+    let v = parseInt(hex.slice(1), 16);
+    if(gezien.has(v)){
+      const [r,g,b] = hexNaarRgb(hex); let vond = false;
+      for(let d=1; d<256 && !vond; d++) for(const [a,c,e] of [[0,0,d],[0,0,-d],[0,d,0],[0,-d,0],[d,0,0],[-d,0,0]]){
+        const R = r+a, G = g+c, B = b+e;
+        if(R<0||G<0||B<0||R>255||G>255||B>255) continue;
+        const t = (R<<16)|(G<<8)|B;
+        if(!bezet.has(t)){ v = t; vond = true; break; }
+      }
+    }
+    gezien.add(v); bezet.add(v); uit.push(v);
+  }
+  return uit;
+}
+function psdPakRij(a, n, uit, o){   // PackBits, één rij; geeft de nieuwe schrijfpositie
+  let i = 0;
+  while(i < n){
+    let run = 1;
+    while(i+run < n && run < 128 && a[i+run]===a[i]) run++;
+    if(run >= 3){ uit[o++] = 257-run; uit[o++] = a[i]; i += run; continue; }
+    let j = i;
+    while(j < n && j-i < 128 && !(j+2 < n && a[j]===a[j+1] && a[j]===a[j+2])) j++;
+    uit[o++] = j-i-1;
+    for(; i<j; i++) uit[o++] = a[i];
+  }
+  return o;
+}
+function psdKanaal(w, h, rij){      // → {tellers, data}; rij(y, buf) vult één rij bytes
+  const buf = new Uint8Array(w), tellers = new Uint8Array(h*2);
+  let uit = new Uint8Array(Math.max(1024, (w*h)>>3)), o = 0;
+  const max = w + (w>>7) + 2;
+  for(let y=0;y<h;y++){
+    if(o+max > uit.length){ const n = new Uint8Array(Math.max(uit.length*2, o+max)); n.set(uit.subarray(0, o)); uit = n; }
+    rij(y, buf);
+    const e = psdPakRij(buf, w, uit, o), len = e-o;
+    tellers[y*2] = len>>>8; tellers[y*2+1] = len&255; o = e;
+  }
+  return {tellers, data:uit.slice(0, o)};
+}
+const psdU16 = v=>Uint8Array.of((v>>>8)&255, v&255);
+function psdBlok(sleutel, data){ const b = new Bytes(), rest = (4-(data.length&3))&3; return b.tekst('8BIM'+sleutel).u32be(data.length+rest).bytes(data).bytes(new Uint8Array(rest)).af(); }
+function psdBron(id, data){ return new Bytes().tekst('8BIM').bytes(psdU16(id)).bytes(psdU16(0)).u32be(data.length).bytes(data).bytes(new Uint8Array(data.length&1)).af(); }
+function psdNaamBlok(s){ const b = new Bytes().u32be(s.length); for(let i=0;i<s.length;i++) b.bytes(psdU16(s.charCodeAt(i))); return psdBlok('luni', b.af()); }
+
+async function maakPsd(o){          // o = {r, naam, voortgang, geannuleerd}; schrijft de lagen van doc binnen rechthoek r, of die van een kopie: o.vast = {d, idx}
+  verzekerComposiet();
+  const {r, voortgang, geannuleerd} = o, {d, idx} = o.vast || {d:doc, idx:samenIdx}, W = d.w, rgb = psdPaletUniek(d.palet);
+  const kan = [2,1,0].map(s=>{ const t = new Uint8Array(256); rgb.forEach((v,i)=>{ t[i] = (v>>>(s*8))&255; }); return t; });
+  // onderop een effen laag met de doekkleur (0), anders is het doek in Photoshop een schaakbord
+  const bronnen = [{naam:'doek', zicht:true, slot:false, vlak:true}].concat(d.lagen);
+  const records = new Bytes(), beeld = new Bytes();
+  for(let li=0; li<bronnen.length; li++){
+    const L = bronnen[li];
+    // de dekking is een weefraster: die gaat als echte gaten mee, niet als doorzichtigheid (dat zou tussenkleuren geven)
+    const op = L.vlak ? ()=>0 : (x, y)=>{ const v = L.data[y*W+x]; return (v!==LEEG && dektHier(L.dek, (y&7)<<3, x)) ? v : LEEG; };
+    let x0 = r.w, y0 = r.h, x1 = -1, y1 = -1;
+    for(let y=0;y<r.h;y++) for(let x=0;x<r.w;x++) if(op(r.x0+x, r.y0+y)!==LEEG){ if(x<x0) x0=x; if(x>x1) x1=x; if(y<y0) y0=y; y1=y; }
+    const leeg = x1<0; if(leeg){ x0=y0=0; x1=y1=-1; }
+    const w = x1-x0+1, h = y1-y0+1, kanalen = [];
+    for(let c=-1;c<3;c++){
+      if(leeg){ kanalen.push(null); continue; }
+      const t = c<0 ? null : kan[c];
+      kanalen.push(psdKanaal(w, h, (y, buf)=>{ for(let x=0;x<w;x++){ const v = op(r.x0+x0+x, r.y0+y0+y); buf[x] = t ? (v===LEEG ? 0 : t[v]) : (v===LEEG ? 0 : 255); } }));
+      await voortgang((li+(c+2)/4)/(bronnen.length+1)*0.95);
+      if(geannuleerd()) return null;
+    }
+    const kort = latin1Bytes(L.naam).subarray(0, 31), pas = new Uint8Array((kort.length+4)&~3); pas[0] = kort.length; pas.set(kort, 1);
+    const extra = new Bytes().u32be(0).u32be(0).bytes(pas).bytes(psdNaamBlok(L.naam)).bytes(psdBlok('lyid', new Bytes().u32be(li+1).af()));
+    if(L.slot) extra.bytes(psdBlok('lspf', Uint8Array.of(0,0,0,1)));
+    records.u32be(y0).u32be(x0).u32be(y1+1).u32be(x1+1).bytes(psdU16(4));
+    kanalen.forEach((k, i)=>records.bytes(psdU16((i-1)&0xFFFF)).u32be(2+(k ? k.tellers.length+k.data.length : 0)));
+    records.tekst('8BIMnorm').u8(255).u8(0).u8((L.zicht ? 8 : 10) | (L.slot ? 1 : 0)).u8(0).u32be(extra.lengte).bytes(extra.af());
+    kanalen.forEach(k=>{ beeld.bytes(psdU16(k ? 1 : 0)); if(k) beeld.bytes(k.tellers).bytes(k.data); });
+  }
+  const even = (2+records.lengte+beeld.lengte)&1, info = 2+records.lengte+beeld.lengte+even;
+  const plat = kan.map(t=>psdKanaal(r.w, r.h, (y, buf)=>{ const q = (r.y0+y)*W + r.x0; for(let x=0;x<r.w;x++) buf[x] = t[idx[q+x]]; }));
+  const dpi = Math.round(d.pxcm*2.54*65536), res = new Bytes().u32be(dpi).bytes(psdU16(1)).bytes(psdU16(2)).u32be(dpi).bytes(psdU16(1)).bytes(psdU16(2)).af();
+  const meta = b64(new TextEncoder().encode(JSON.stringify({app:APP_NAAM, versie:1, w:r.w, h:r.h, pxcm:d.pxcm, naam:o.naam, palet:d.palet, rgb})));
+  const xmp = new TextEncoder().encode('<?xpacket begin="\uFEFF" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:p3k="'+PSD_XMP_NS+'" p3k:data="'+meta+'"/></rdf:RDF></x:xmpmeta><?xpacket end="w"?>');
+  const bronnenBlok = new Bytes().bytes(psdBron(1005, res)).bytes(psdBron(1060, xmp)).af();
+  const kop = new Bytes().tekst('8BPS').bytes(psdU16(1)).bytes(new Uint8Array(6)).bytes(psdU16(3)).u32be(r.h).u32be(r.w).bytes(psdU16(8)).bytes(psdU16(3))
+    .u32be(0).u32be(bronnenBlok.length).bytes(bronnenBlok).u32be(4+info+4).u32be(info).bytes(psdU16(bronnen.length));
+  await voortgang(1);
+  return new Blob([...kop.delen, ...records.delen, ...beeld.delen, new Uint8Array(even), new Uint8Array(4), psdU16(1), ...plat.map(k=>k.tellers), ...plat.map(k=>k.data)], {type:'image/vnd.adobe.photoshop'});
+}
+
+function isPsd(b){ return b.length>26 && b[0]===56 && b[1]===66 && b[2]===80 && b[3]===83; }
+function psdUitpakRij(b, p, eind, uit, o, n){
+  const stop = o+n;
+  while(p < eind && o < stop){
+    const k = b[p++];
+    if(k < 128){ const len = Math.min(k+1, stop-o); uit.set(b.subarray(p, p+len), o); o += len; p += k+1; }
+    else if(k > 128){ const len = Math.min(257-k, stop-o); uit.fill(b[p++], o, o+len); o += len; }
+  }
+}
+async function psdKanaalLees(b, p, eind, w, h){    // één kanaal, 8 bits
+  const soort = (b[p]<<8)|b[p+1]; p += 2;
+  const uit = new Uint8Array(w*h);
+  if(soort===0) uit.set(b.subarray(p, Math.min(eind, p+w*h)));
+  else if(soort===1){
+    let q = p + h*2;
+    for(let y=0;y<h;y++){ const len = (b[p+y*2]<<8)|b[p+y*2+1]; psdUitpakRij(b, q, Math.min(eind, q+len), uit, y*w, w); q += len; }
+  }else if(soort===2 || soort===3){
+    uit.set((await decomprimeer(b.slice(p, eind), 'deflate')).subarray(0, w*h));
+    if(soort===3) for(let y=0;y<h;y++) for(let x=1;x<w;x++) uit[y*w+x] = (uit[y*w+x]+uit[y*w+x-1])&255;
+  }else throw new Error('onbekende compressie in de PSD');
+  return uit;
+}
+// Leest de structuur; pixels komen pas uit laag.pixels() en plat(), zodat er nooit meer dan één laag tegelijk als RGB in het geheugen staat.
+function leesPsd(b){
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength), t4 = p=>String.fromCharCode(b[p], b[p+1], b[p+2], b[p+3]);
+  if(v.getUint16(4)===2) throw new Error('Dit is een PSB (groot formaat). Sla het in Photoshop of Photopea op als PSD.');
+  const nKan = v.getUint16(12), h = v.getUint32(14), w = v.getUint32(18), diepte = v.getUint16(22), modus = v.getUint16(24);
+  if(diepte!==8 || ![1,2,3].includes(modus)){
+    const m = {0:'bitmap',1:'grijswaarden',2:'geïndexeerd',3:'RGB',4:'CMYK',7:'multichannel',8:'duotoon',9:'Lab'}[modus] || 'modus '+modus;
+    throw new Error('Deze PSD is '+m+', '+diepte+' bits. Zet hem eerst om naar RGB, 8 bits (in Photopea: Image › Mode).');
+  }
+  if(!(w>=1 && h>=1) || w*h > MAX_PX || w > MAX_ZIJDE || h > MAX_ZIJDE) throw new Error('Te groot voor '+APP_NAAM+': '+w+' × '+h+' punten (hooguit '+(MAX_PX/1e6)+' miljoen, langste zijde '+MAX_ZIJDE+').');
+  let p = 26;
+  const klen = v.getUint32(p); p += 4;
+  let palet = null;
+  if(modus===2 && klen>=768){ palet = []; for(let i=0;i<256;i++) palet.push(rgbNaarHex(b[p+i], b[p+256+i], b[p+512+i])); }
+  p += klen;
+  const uit = {w, h, modus, palet, lagen:[], pxcm:null, p3k:null, transparant:-1, meldingen:new Set()};
+  const bronEind = p+4+v.getUint32(p); p += 4;
+  while(p+12 <= bronEind && t4(p)==='8BIM'){
+    const id = v.getUint16(p+4), nl = (b[p+6]+2)&~1, len = v.getUint32(p+6+nl), q = p+10+nl;
+    if(id===1005 && len>=16){ const x = v.getUint32(q)/65536/2.54; if(x>=4 && x<=40) uit.pxcm = Math.round(x*100)/100; }
+    if(id===1046 && len>=2 && modus===2) palet.length = Math.max(1, Math.min(256, v.getUint16(q)));
+    if(id===1047 && len>=2) uit.transparant = v.getUint16(q);
+    if(id===1060){
+      const m = /(?:p3k:data="|<p3k:data>)\s*([A-Za-z0-9+\/=]+)/.exec(new TextDecoder().decode(b.subarray(q, q+len)));
+      if(m) try{
+        const o = JSON.parse(new TextDecoder().decode(unb64(m[1]))), hex = /^#[0-9a-f]{6}$/i;
+        if(Array.isArray(o.palet) && Array.isArray(o.rgb) && o.palet.length===o.rgb.length && o.palet.length<=MAX_KLEUREN && o.palet.every(x=>hex.test(x)) && o.rgb.every(Number.isInteger)){ uit.p3k = o; if(o.pxcm>=1 && o.pxcm<=100) uit.pxcm = o.pxcm; }
+      }catch(e){}
+    }
+    p = q+len+(len&1);
+  }
+  p = bronEind;
+  const lmLen = v.getUint32(p), lmEind = p+4+lmLen; p += 4;
+  if(lmLen > 4 && v.getUint32(p) > 0){
+    let q = p+4;
+    const n = Math.abs(v.getInt16(q)); q += 2;
+    const ruw = [];
+    for(let i=0;i<n;i++){
+      const L = {y:v.getInt32(q), x:v.getInt32(q+4), kan:[], mask:null, tekst:false, aanpassing:false, groep:0};
+      L.h = v.getInt32(q+8)-L.y; L.w = v.getInt32(q+12)-L.x;
+      const nk = v.getUint16(q+16); q += 18;
+      for(let k=0;k<nk;k++){ L.kan.push({id:v.getInt16(q), len:v.getUint32(q+2)}); q += 6; }
+      L.meng = t4(q+4); L.op = b[q+8]; L.knip = b[q+9]===1; L.zicht = !(b[q+10]&2); L.slot = !!(b[q+10]&1);
+      const extraEind = q+16+v.getUint32(q+12); q += 16;
+      const mLen = v.getUint32(q);
+      if(mLen>=18) L.mask = {y:v.getInt32(q+4), x:v.getInt32(q+8), h:v.getInt32(q+12)-v.getInt32(q+4), w:v.getInt32(q+16)-v.getInt32(q+8), rand:b[q+20], uit:!!(b[q+21]&2)};
+      q += 4+mLen; q += 4+v.getUint32(q);
+      L.naam = new TextDecoder('macintosh').decode(b.subarray(q+1, q+1+b[q])); q += (b[q]+4)&~3;
+      while(q+12 <= extraEind){
+        const s = t4(q+4), len = v.getUint32(q+8), d = q+12;
+        if(s==='luni'){ const m = v.getUint32(d); let t = ''; for(let k=0;k<m;k++) t += String.fromCharCode(v.getUint16(d+4+k*2)); L.naam = t.replace(/\0+$/, ''); }
+        else if(s==='lsct' || s==='lsdk') L.groep = v.getUint32(d);
+        else if(s==='lspf') L.slot = L.slot || !!(b[d+3]&1);
+        else if(s==='TySh' || s==='tySh') L.tekst = true;
+        else if(PSD_AANPASSING.has(s)) L.aanpassing = true;
+        else if(s==='lfx2' || s==='lrFX' || s==='lmfx') uit.meldingen.add('laageffecten (schaduw, rand, gloed) worden niet overgenomen');
+        else if(s==='vmsk' || s==='vsms') uit.meldingen.add('vectormaskers worden niet overgenomen');
+        else if(s==='SoLd' || s==='SoLE' || s==='PlLd') uit.meldingen.add('slimme objecten worden gewone pixels');
+        q = d+len+(len&1);
+      }
+      q = extraEind;
+      ruw.push(L);
+    }
+    for(const L of ruw) for(const k of L.kan){ k.p = q; q += k.len; }
+    // groepen: van boven naar beneden, de map geeft zijn zichtbaarheid en dekking door aan wat erin zit
+    const stapel = [];
+    for(let i=ruw.length-1;i>=0;i--){
+      const L = ruw[i], ouder = stapel[stapel.length-1] || {zicht:true, op:255};
+      if(L.groep===1 || L.groep===2){ stapel.push({zicht:L.zicht && ouder.zicht, op:L.op*ouder.op/255}); if(L.mask) uit.meldingen.add('maskers op groepen worden niet overgenomen'); continue; }
+      if(L.groep===3){ stapel.pop(); continue; }
+      L.zicht = L.zicht && ouder.zicht; L.op = L.op*ouder.op/255;
+      if(L.aanpassing){ uit.meldingen.add('aanpassingslagen worden niet overgenomen'); continue; }
+      if(L.w<1 || L.h<1){ if(!uit.p3k) uit.meldingen.add('lagen zonder pixels (lege lagen, vullagen) worden overgeslagen'); if(!uit.p3k) continue; L.w = L.h = 0; }
+      if(L.meng!=='norm' && L.meng!=='pass') uit.meldingen.add('mengmodi worden gewoon ("normaal") gelezen');
+      if(L.tekst) uit.meldingen.add('tekstlagen worden gewone pixels');
+      L.pixels = async ()=>{
+        if(!L.w) return null;
+        const haal = async id=>{ const k = L.kan.find(q=>q.id===id); return k ? psdKanaalLees(b, k.p, k.p+k.len, L.w, L.h) : null; };
+        const R = await haal(0), G = modus===3 ? await haal(1) : R, B = modus===3 ? await haal(2) : R, A = (await haal(-1)) || new Uint8Array(L.w*L.h).fill(255);
+        const mk = L.kan.find(k=>k.id===-2), M = L.mask;
+        if(mk && M && !M.uit){
+          const m = M.w>0 && M.h>0 ? await psdKanaalLees(b, mk.p, mk.p+mk.len, M.w, M.h) : null;
+          for(let y=0;y<L.h;y++) for(let x=0;x<L.w;x++){
+            const mx = L.x+x-M.x, my = L.y+y-M.y, d = (m && mx>=0 && my>=0 && mx<M.w && my<M.h) ? m[my*M.w+mx] : M.rand;
+            if(d!==255){ const i = y*L.w+x; A[i] = A[i]*d/255; }
+          }
+        }
+        return {R, G, B, A};
+      };
+      uit.lagen.unshift(L);
+    }
+  }
+  p = lmEind;
+  uit.plat = async ()=>{            // het samengevoegde beeld achter in het bestand
+    const soort = v.getUint16(p), n = w*h, kan = [], nodig = modus===3 ? 3 : 1;
+    if(soort===0) for(let c=0;c<nodig;c++) kan.push(b.slice(p+2+c*n, p+2+(c+1)*n));
+    else{
+      let q = p+2+nKan*h*2;
+      for(let c=0;c<nodig;c++){ const a = new Uint8Array(n); for(let y=0;y<h;y++){ const len = v.getUint16(p+2+(c*h+y)*2); psdUitpakRij(b, q, q+len, a, y*w, w); q += len; } kan.push(a); }
+    }
+    return {R:kan[0], G:kan[1]||kan[0], B:kan[2]||kan[0], A:null};
+  };
+  return uit;
+}
+
+// ----- van PSD naar kleurnummers -----
+function psdPaletMaker(){           // telt kleuren over alle lagen; hooguit MAX_KLEUREN = exact, anders de meest gebruikte
+  const exact = new Map(), tel = new Uint32Array(32768), vb = new Int32Array(32768).fill(-1); let teVeel = false;
+  return {
+    voeg(px){
+      const {R,G,B,A} = px;
+      for(let i=0;i<R.length;i++){
+        if(A && A[i]<128) continue;
+        const s = (R[i]<<16)|(G[i]<<8)|B[i], bak = ((R[i]>>3)<<10)|((G[i]>>3)<<5)|(B[i]>>3);
+        tel[bak]++; if(vb[bak]<0) vb[bak] = s;
+        if(!teVeel){ const n = exact.get(s); if(n!==undefined) exact.set(s, n+1); else if(exact.size>=MAX_KLEUREN) teVeel = true; else exact.set(s, 1); }
+      }
+    },
+    klaar(){
+      const naar = s=>'#'+s.toString(16).padStart(6, '0');
+      if(!teVeel) return {palet:[...exact.entries()].sort((a,b)=>b[1]-a[1]).map(e=>naar(e[0])), teVeel};
+      const bak = []; for(let i=0;i<32768;i++) if(tel[i]) bak.push(i);
+      return {palet:bak.sort((a,b)=>tel[b]-tel[a]).slice(0, MAX_KLEUREN).map(i=>naar(vb[i])), teVeel};
+    },
+  };
+}
+function psdKleurzoeker(palet, rgb){  // exact als het kan, anders de dichtstbijzijnde; houdt bij wat niet exact was
+  const exact = new Map(), pRgb = palet.map(hexNaarRgb), cache = new Map(), vreemd = new Map();
+  palet.forEach((hex, i)=>{ const s = parseInt(hex.slice(1), 16); if(!exact.has(s)) exact.set(s, i); });
+  if(rgb) rgb.forEach((s, i)=>exact.set(s, i));
+  const zoek = (r, g, b)=>{
+    const s = (r<<16)|(g<<8)|b, i = exact.get(s);
+    if(i!==undefined) return i;
+    vreemd.set(s, (vreemd.get(s)||0)+1);
+    let j = cache.get(s);
+    if(j===undefined){ let best = Infinity; j = 0; pRgb.forEach((c, k)=>{ const a = redmean(r, g, b, c[0], c[1], c[2]); if(a<best){ best = a; j = k; } }); if(cache.size < 200000) cache.set(s, j); }
+    return j;
+  };
+  return {zoek, vreemd};
+}
+function psdLaagNaarIndex(px, L, w, h, zoek){   // → Uint8Array op doekmaat; half doorzichtig wordt wel of niet, nooit een mengkleur
+  const uit = new Uint8Array(w*h).fill(LEEG);
+  if(!px) return uit;
+  const {R,G,B,A} = px;
+  for(let y=Math.max(0, -L.y); y<L.h && L.y+y<h; y++) for(let x=Math.max(0, -L.x); x<L.w && L.x+x<w; x++){
+    const i = y*L.w+x; if(A && A[i]<128) continue;
+    uit[(L.y+y)*w+L.x+x] = zoek(R[i], G[i], B[i]);
+  }
+  return uit;
+}
+async function psdNaarDoc(P, naam, opties){     // opties = {plat, bron:{palet, rgb}}; zonder bron: het palet uit het bestand, anders zelf tellen
+  const {w, h} = P, bron = opties.bron || P.p3k;
+  let palet = bron ? bron.palet.slice() : null, teVeel = false;
+  const vlak = {x:0, y:0, w, h}, plat = opties.plat || !P.lagen.length;
+  if(P.modus===2 && !opties.bron){             // geïndexeerd: kleurnummers en volgorde van het bestand aanhouden
+    const idx = (await P.plat()).R, door = new Uint8Array(256); if(P.transparant>=0 && P.transparant<256) door[P.transparant] = 1;
+    return {indexen:idx, info:{w, h, plte:P.palet, trns:door[P.transparant] ? Uint8Array.from({length:P.transparant+1}, (_, i)=>i===P.transparant ? 0 : 255) : null, pxcm:P.pxcm}};
+  }
+  if(!palet){
+    const m = psdPaletMaker();
+    if(plat) m.voeg(await P.plat()); else for(const L of P.lagen){ const px = await L.pixels(); if(px) m.voeg(px); }
+    const k = m.klaar(); palet = k.palet; teVeel = k.teVeel;
+    if(!palet.length) palet.push('#f2ead8');
+    if(palet.length<2) palet.push('#1a1a1a');
+  }
+  const kz = psdKleurzoeker(palet, bron ? bron.rgb : null);
+  const d = nieuwDoc(w, h, P.pxcm || (doc ? doc.pxcm : PXCM_STANDAARD), palet, naam);
+  let lagen = [], samengevoegd = 0;
+  if(plat) lagen.push(nieuweLaag('import', w, h, psdLaagNaarIndex(await P.plat(), vlak, w, h, kz.zoek)));
+  else{
+    let basis = null;
+    for(const L of P.lagen){
+      const data = psdLaagNaarIndex(await L.pixels(), L, w, h, kz.zoek);
+      if(L.knip && basis){ for(let i=0;i<data.length;i++) if(basis[i]===LEEG) data[i] = LEEG; }
+      else basis = data;
+      if(bron && !lagen.length && L.naam==='doek' && data.every(v=>v===0)) continue;   // onze eigen doeklaag, ongewijzigd
+      const N = nieuweLaag(L.naam||'laag', w, h, data);
+      N.zicht = L.zicht; N.slot = L.slot; N.dek = klem(Math.round(L.op/255*16)*4, 4, 64);
+      lagen.push(N);
+    }
+    const max = Math.max(3, Math.min(12, Math.floor(120e6/(w*h))));
+    while(lagen.length > max){       // te veel lagen: de onderste twee samenvoegen, net zo lang tot het past
+      const [A, B] = lagen, uit = new Uint8Array(w*h).fill(LEEG);
+      for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+        const i = y*w+x, br = (y&7)<<3;
+        if(B.zicht && B.data[i]!==LEEG && dektHier(B.dek, br, x)) uit[i] = B.data[i];
+        else if(A.zicht && A.data[i]!==LEEG && dektHier(A.dek, br, x)) uit[i] = A.data[i];
+      }
+      lagen.splice(0, 2, nieuweLaag('samengevoegd', w, h, uit)); samengevoegd++;
+    }
+  }
+  if(!lagen.length) lagen.push(nieuweLaag('import', w, h));
+  d.lagen = lagen; d.actief = lagen.length-1;
+  // controle: ziet het resultaat er hetzelfde uit als het platte beeld in het bestand?
+  let verschil = 0;
+  if(!plat){
+    const q = await P.plat(), kz2 = psdKleurzoeker(palet, bron ? bron.rgb : null), boven = lagen.filter(L=>L.zicht).reverse();
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+      const i = y*w+x, br = (y&7)<<3; let k = -1;
+      for(const L of boven){ const v = L.data[i]; if(v!==LEEG && dektHier(L.dek, br, x)){ k = v; break; } }
+      if(k<0) k = P.p3k ? 0 : -1;
+      const want = kz2.zoek(q.R[i], q.G[i], q.B[i]);
+      if(k!==want && !(k<0)) verschil++;
+    }
+  }
+  return {doc:d, vreemd:kz.vreemd, teVeel, verschil:verschil/(w*h), samengevoegd};
+}
+
 const EXPORT_FORMATEN = [
   {id:'pngidx',  groep:'Voor het getouw', naam:'PNG geïndexeerd (voor het TextielLab)', uitleg:'kleurnummers en maat in cm zitten in het bestand; per laag of per kleur doorzichtig', wat:['kleed','selectie','lagen','garen'], maat:false},
   {id:'pngrgb',  groep:'Beeld, snijden en drukken', naam:'PNG (RGB)',                        uitleg:'gewone afbeelding van wat je ziet; per laag doorzichtig',  wat:['kleed','selectie','lagen'], maat:true},
   {id:'bmp',     groep:'Voor het getouw', naam:'BMP 8 bits',                       uitleg:'geïndexeerd zonder compressie, voor weefsoftware die geen PNG leest', wat:['kleed','selectie'], maat:false},
+  {id:'psd',     groep:'Beeld, snijden en drukken', naam:'PSD met lagen',                    uitleg:'voor Photoshop, Photopea en Affinity; lagen, namen, kleurnummers en maat gaan mee', wat:['kleed','selectie'], maat:false},
   {id:'svg',     groep:'Beeld, snijden en drukken', naam:'SVG (vectoren per kleur)',         uitleg:'voor snijden (vinyl, laser) en drukwerk; per kleur een pad, exact langs de rasterpunten', wat:['kleed','selectie','garen'], maat:false},
   {id:'pdf',     groep:'Beeld, snijden en drukken', naam:'PDF op ware grootte',              uitleg:'om te printen of te plotten; schaal 1:1, 1:2, 1:5 of 1:10, blokken blijven scherp', wat:['kleed','selectie'], maat:'schaal'},
   {id:'kleurenlijst', groep:'Bewaren', naam:'Kleurenlijst (CSV, JSON, GPL)',   uitleg:'per kleur het aantal punten, procent en cm²; zit ook in elke zip',    wat:['kleed','selectie'], maat:false},
@@ -5584,6 +5922,10 @@ async function exportMaak(o, voortgang, geannuleerd){
   const r = exportRect(o.wat), blok = o.maat===true ? o.blok : 1;
   if(getouwMogelijk(o.formaat, o.wat) && (o.dichtheidAan || o.panelenAan)) return exportGetouw(o, r, naam, voortgang, geannuleerd);
   if(r.w*blok*r.h*blok > MAX_PX) throw new Error('Te groot: '+(r.w*blok)+' × '+(r.h*blok)+' pixels. Kies kleinere blokken (maximaal 16 miljoen pixels).');
+  if(o.formaat==='psd'){
+    const blob = await maakPsd({r, naam:o.naam || doc.naam, voortgang, geannuleerd});
+    return blob && {blob, naam:naam+(o.wat==='selectie' ? '_sel' : '')+'.psd'};
+  }
   if(o.formaat==='svg'){
     const tel = garenTelling(r), enc = new TextEncoder(), w = doc.w;
     const randen = new Uint8Array((r.w+1)*(r.h+1)), m = new Uint8Array(r.w*r.h);
@@ -5707,6 +6049,7 @@ function mimeVoor(naam){
   if(/\.csv$/i.test(naam)) return 'text/csv';
   if(/\.svg$/i.test(naam)) return 'image/svg+xml';
   if(/\.pdf$/i.test(naam)) return 'application/pdf';
+  if(/\.psd$/i.test(naam)) return 'image/vnd.adobe.photoshop';
   if(/\.gpl$/i.test(naam)) return 'text/plain';
   if(/\.zip$/i.test(naam)) return 'application/zip';
   if(/\.json$/i.test(naam)) return 'application/json';
@@ -5897,6 +6240,11 @@ function exportDialoog(){
       knoppen.append(a);
     }else{
       const s = maak('button', 'knop', 'Sluiten'); s.addEventListener('click', dialoogSluit);
+      if(OP_MAC){
+        const b = maak('button', 'knop primair', 'Bewaar…');
+        b.addEventListener('click', async ()=>{ const t = exportTaak; if(t && t.blob && await bewaarOpSchijf(t.blob, t.naam) && /reservekopie/.test(t.naam)) reservekopieGemarkeerd(); });
+        knoppen.append(s, b); return;
+      }
       const d = maak('button', 'knop primair', 'Delen');
       d.appendChild(icoon('deel'));
       d.addEventListener('click', ()=>{ const t = exportTaak; if(t && t.blob){ deelOfDownload(new File([t.blob], t.naam, {type:mimeVoor(t.naam)})); if(/reservekopie/.test(t.naam)) reservekopieGemarkeerd(); } });
@@ -5918,7 +6266,7 @@ function exportDialoog(){
       status.innerHTML = '';
       status.appendChild(maak('b', '', uit.naam));
       status.appendChild(document.createTextNode(' · '+maatTekstBestand(uit.blob.size)+(uit.aantal ? ' · '+uit.aantal+' kleden' : '')));
-      if(navigator.canShare) status.appendChild(maak('div', '', 'Tik op Delen en kies "Bewaar in Bestanden" om het als bestand te houden; "Bewaar afbeelding" zet een PNG in Foto’s.'));
+      if(navigator.canShare && !OP_MAC) status.appendChild(maak('div', '', 'Tik op Delen en kies "Bewaar in Bestanden" om het als bestand te houden; "Bewaar afbeelding" zet een PNG in Foto’s.'));
       zetKnoppen('klaar');
     }catch(e){
       status.textContent = 'Mislukt: '+(e && e.message ? e.message : e);
@@ -5938,7 +6286,7 @@ function exportKlaarDialoog(blob, naam, uitleg){
   vak.appendChild(st);
   dialoogOpen('Exporteren', vak, [
     {tekst:'Sluiten'},
-    {tekst:'Delen', primair:true, actie:()=>{ const t = exportTaak; if(t && t.blob){ deelOfDownload(new File([t.blob], t.naam, {type:mimeVoor(t.naam)})); if(/reservekopie/.test(t.naam)){ reservekopieGemarkeerd(); if(!el('galerijScherm').hidden) galNotitieBij(1); } } return false; }},
+    {tekst:OP_MAC ? 'Bewaar…' : 'Delen', primair:true, actie:()=>{ const t = exportTaak; if(t && t.blob){ const gelukt = ()=>{ if(/reservekopie/.test(t.naam)){ reservekopieGemarkeerd(); if(!el('galerijScherm').hidden) galNotitieBij(1); } }; if(OP_MAC) bewaarOpSchijf(t.blob, t.naam).then(ja=>{ if(ja) gelukt(); }); else{ deelOfDownload(new File([t.blob], t.naam, {type:mimeVoor(t.naam)})); gelukt(); } } return false; }},
   ], ()=>{ exportTaak = null; });
 }
 
@@ -5977,7 +6325,7 @@ async function start(){
   el('kGalReserve').addEventListener('click', async ()=>{
     try{
       const r = await maakReservekopie(null, null);
-      exportKlaarDialoog(r.blob, r.naam, r.aantal+' kleden in één bestand. Tik op Delen en kies "Bewaar in Bestanden" (of iCloud Drive). Terugzetten: Galerij › Importeer met dit bestand.');
+      exportKlaarDialoog(r.blob, r.naam, r.aantal+' kleden in één bestand. '+(OP_MAC ? 'Klik op Bewaar… en kies bijvoorbeeld iCloud Drive.' : 'Tik op Delen en kies "Bewaar in Bestanden" (of iCloud Drive).')+' Terugzetten: Galerij › Importeer met dit bestand.');
     }catch(e){ toast(e && e.message ? e.message : 'Reservekopie mislukt'); }
   });
   el('kGalTerug').addEventListener('click', ()=>{ if(doc) galerijVerberg(); });
@@ -6007,7 +6355,157 @@ setTimeout(()=>{
     toast('Tip: zet de app op je beginscherm (Deel › Zet op beginscherm). Dan is hij schermvullend, werkt hij offline en bewaart Safari je werk blijvend.', true);
   }
 }, 4000);
-const startKlaar = start();
+// ===== openen: één ingang voor bestandskiezer, slepen, plakken en dubbelklik in Finder =====
+async function openBestand(f, modus, greep){
+  bestandModus = modus;
+  if(modus==='font'){ bestandModus = null; laadFontBestand(f); return; }
+  if(f.type==='application/json' || /\.json$/i.test(f.name)){ importProjectBestand(f); return; }
+  if(isPsd(new Uint8Array(await f.slice(0, 32).arrayBuffer()))){ await importPsd(f, modus, greep); return; }
+  try{ const r = await importGeindexeerd(f); if(r!==true) importAfbeeldingBestand(f, r && r.pxcm); }catch(e){ importAfbeeldingBestand(f); }
+}
+async function importPsd(f, modus, greep){
+  let P;
+  try{ P = leesPsd(new Uint8Array(await f.arrayBuffer())); }
+  catch(e){ toast(e && e.message ? e.message : 'Deze PSD kan niet gelezen worden', true); return; }
+  if(!doc) modus = 'nieuw';
+  if(modus==='ref'){                                   // referentie: het platte beeld als PNG
+    const q = await P.plat(), c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
+    const g = c.getContext('2d'), im = g.createImageData(P.w, P.h);
+    for(let i=0;i<P.w*P.h;i++){ const p = P.modus===2 ? hexNaarRgb(P.palet[q.R[i]]||'#000000') : [q.R[i], q.G[i], q.B[i]]; im.data[i*4]=p[0]; im.data[i*4+1]=p[1]; im.data[i*4+2]=p[2]; im.data[i*4+3]=255; }
+    g.putImageData(im, 0, 0); zetRef(await canvasNaarBlob(c)); return;
+  }
+  const naam = naamUitBestand(f), alsNieuw = modus==='nieuw';
+  toast('PSD wordt gelezen…');
+  const eigen = doc ? {palet:doc.palet, rgb:psdPaletUniek(doc.palet)} : null;
+  let bron = alsNieuw || P.modus===2 ? null : eigen;    // geïndexeerd: kleurnummers van het bestand, net als bij een PNG
+  const maak1 = plat=>psdNaarDoc(P, naam, {plat, bron});
+  let uit = null;
+  if(alsNieuw && eigen && !P.p3k && P.modus===3){       // palet uit het bestand verdwenen? kijk of het bij het open kleed hoort
+    bron = eigen; uit = await maak1(false);
+    if(uit.vreemd.size){ bron = null; uit = null; }
+  }
+  if(!uit) uit = await maak1(!alsNieuw);
+  if(uit.indexen){ if(alsNieuw) await importIndexAlsNieuw(uit.info, uit.indexen, naam); else importIndexAlsLaag(uit.info, uit.indexen); return; }
+  const zet = async u=>{
+    if(!alsNieuw){                                      // als laag: gecentreerd op het open kleed, kleuren gekoppeld aan zijn palet
+      if(doc.lagen.length >= maxLagen()){ toast('Maximaal '+maxLagen()+' lagen bij dit formaat'); return; }
+      rondAf();
+      const L = nieuweLaag(naam, doc.w, doc.h), m = new Uint8Array(doc.w*doc.h), S = u.doc.lagen[0].data;
+      const ox = Math.floor((doc.w-P.w)/2), oy = Math.floor((doc.h-P.h)/2);
+      for(let y=Math.max(0,-oy); y<P.h && oy+y<doc.h; y++) for(let x=Math.max(0,-ox); x<P.w && ox+x<doc.w; x++){ const v = S[y*P.w+x]; if(v===LEEG) continue; const j = (oy+y)*doc.w+ox+x; L.data[j] = v; m[j] = 1; }
+      metUndoGroep(()=>{ lagenActie(()=>{ doc.lagen.splice(doc.actief+1, 0, L); doc.actief++; }, L.data.length); selZet(m); });
+      zetTool('transformeer'); return;
+    }
+    if(doc) await bewaarNu(true);
+    zetDoc(u.doc); bewaarNu();
+    // alleen een bestand dat van ons komt én dat zonder verlies terugkwam, mag met ⌘S meteen overschreven worden
+    if(greep && (P.p3k || bron) && !P.meldingen.size && !u.vreemd.size && !u.verschil && !u.samengevoegd) await zetBestandGreep(greep);
+    toast('PSD geopend: '+u.doc.lagen.length+(u.doc.lagen.length===1 ? ' laag, ' : ' lagen, ')+u.doc.palet.length+' kleuren');
+  };
+  const punten = [...P.meldingen];
+  if(uit.samengevoegd) punten.push('er zijn te veel lagen voor dit formaat: de onderste '+(uit.samengevoegd+1)+' zijn samengevoegd');
+  if(uit.teVeel) punten.push('er zitten meer dan '+MAX_KLEUREN+' kleuren in: de meest gebruikte blijven, de rest gaat naar de dichtstbijzijnde');
+  if(uit.vreemd.size && !uit.teVeel){ let n = 0; uit.vreemd.forEach(v=>n+=v); punten.push(uit.vreemd.size+' kleuren staan niet in het palet ('+n.toLocaleString('nl-NL')+' punten): ze gaan naar de dichtstbijzijnde kleur'); }
+  if(uit.verschil>0) punten.push(nlGetal(uit.verschil*100, uit.verschil<0.01 ? 2 : 1)+'% van de punten ziet er anders uit dan in Photoshop');
+  if(!punten.length){ await zet(uit); return; }
+  const vak = maak('div'), ul = maak('ul'); ul.style.paddingLeft = '18px';
+  punten.forEach(t=>ul.appendChild(maak('li', '', t)));
+  vak.append(maak('p', '', 'Dit verandert er bij het openen:'), ul);
+  const knoppen = [{tekst:'Annuleer'}];
+  if(alsNieuw && P.lagen.length && uit.verschil>0) knoppen.push({tekst:'Plat openen (zoals in Photoshop)', actie:()=>{ maak1(true).then(zet); }});
+  knoppen.push({tekst: alsNieuw ? 'Openen met lagen' : 'Als laag toevoegen', primair:true, actie:()=>{ zet(uit); }});
+  dialoogOpen(f.name, vak, knoppen);
+}
+
+// ===== opslaan naar een bestand op de Mac =====
+const OP_MAC = !(navigator.maxTouchPoints > 0) && !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+let bestandGreep = null;            // {id, greep}: het PSD-bestand waar ⌘S naartoe schrijft
+async function zetBestandGreep(greep, id = doc.id){
+  bestandGreep = greep ? {id, greep} : null;
+  try{ await dbDoe('meta', 'readwrite', s=> greep ? s.put(greep, 'bestand:'+id) : s.delete('bestand:'+id)); }catch(e){}
+}
+async function leesBestandGreep(){
+  const id = doc.id;
+  if(bestandGreep && bestandGreep.id===id) return bestandGreep.greep;
+  let g = null; try{ g = await dbDoe('meta', 'readonly', s=>s.get('bestand:'+id)); }catch(e){}
+  if(g) bestandGreep = {id, greep:g};
+  return g || null;
+}
+function downloadBestand(blob, naam){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = naam;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 5000);
+}
+async function bewaarOpSchijf(blob, naam){           // vanuit het exportvenster: het bestand is al klaar
+  if(!window.showSaveFilePicker){ downloadBestand(blob, naam); return true; }
+  let g; try{ g = await showSaveFilePicker({suggestedName:naam}); }catch(e){ if(e.name==='AbortError') return false; downloadBestand(blob, naam); return true; }
+  const w = await g.createWritable(); await w.write(blob); await w.close();
+  toast('Bewaard als '+g.name); return true;
+}
+let bewaarPsdBezig = false;
+async function bewaarPsd(alsNieuw){                  // ⌘S en ⇧⌘S
+  if(!doc || bewaarPsdBezig) return;
+  bewaarPsdBezig = true;
+  try{
+    rondAf();
+    const d = doc, naam = veiligeNaam(d.naam)+'.psd';
+    let g = null;
+    if(window.showSaveFilePicker){                   // eerst de toestemming, dan pas rekenen: de browser wil dit direct na de toets
+      g = alsNieuw ? null : await leesBestandGreep();
+      if(g && (await g.queryPermission({mode:'readwrite'}))!=='granted' && (await g.requestPermission({mode:'readwrite'}))!=='granted') return;
+      if(!g){
+        try{ g = await showSaveFilePicker({suggestedName:naam, types:[{description:'Photoshop', accept:{'image/vnd.adobe.photoshop':['.psd']}}]}); }
+        catch(e){ if(e.name==='AbortError') return; throw e; }
+      }
+    }
+    if(doc!==d){ toast('Niet bewaard: er staat intussen een ander kleed open', true); return; }
+    toast('PSD wordt gemaakt…');
+    verzekerComposiet();                             // een kopie: tijdens het rekenen kun je doortekenen of een ander kleed openen
+    const vast = {d:Object.assign({}, d, {palet:d.palet.slice(), lagen:d.lagen.map(L=>Object.assign({}, L, {data:L.data.slice()}))}), idx:samenIdx.slice()};
+    const blob = await maakPsd({r:{x0:0, y0:0, w:d.w, h:d.h}, naam:d.naam, vast, voortgang:()=>adem(), geannuleerd:()=>false});
+    if(!g){ downloadBestand(blob, naam); toast('PSD staat in Downloads: '+naam); return; }
+    const w = await g.createWritable(); await w.write(blob); await w.close();
+    await zetBestandGreep(g, d.id);
+    toast('Bewaard: '+g.name+' · '+maatTekstBestand(blob.size));
+  }catch(e){ toast('Bewaren als PSD mislukt: '+(e && e.message ? e.message : e), true); }
+  finally{ bewaarPsdBezig = false; }
+}
+async function openKiezer(){                         // ⌘O
+  if(!window.showOpenFilePicker){ bestandKies('nieuw'); return; }
+  let g; try{ [g] = await showOpenFilePicker(); }catch(e){ return; }
+  openBestand(await g.getFile(), 'nieuw', g);
+}
+
+// slepen: zonder deze regels opent de browser het bestand zelf en ben je de app kwijt
+let sleepTeller = 0;
+const heeftBestand = e=>!!(e.dataTransfer && [...e.dataTransfer.types].includes('Files'));
+document.addEventListener('dragenter', e=>{ if(!heeftBestand(e)) return; e.preventDefault(); sleepTeller++; document.body.classList.add('sleept'); });
+document.addEventListener('dragover', e=>{ if(heeftBestand(e)){ e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; } });
+document.addEventListener('dragleave', e=>{ if(heeftBestand(e) && --sleepTeller<=0){ sleepTeller = 0; document.body.classList.remove('sleept'); } });
+document.addEventListener('drop', e=>{
+  if(!heeftBestand(e)) return;
+  e.preventDefault(); sleepTeller = 0; document.body.classList.remove('sleept');
+  const f = e.dataTransfer.files[0]; if(!f) return;
+  const item = [...e.dataTransfer.items].find(i=>i.kind==='file');
+  const greep = item && item.getAsFileSystemHandle ? item.getAsFileSystemHandle().catch(()=>null) : Promise.resolve(null);   // meteen opvragen, na een await is e.dataTransfer leeg
+  greep.then(g=>openBestand(f, e.altKey && doc ? 'laag' : 'nieuw', g && g.kind==='file' ? g : null));
+});
+const startKlaar = start();         // vóór launchQueue: Chrome geeft een klaarstaand bestand meteen door
+// dubbelklik in Finder (alleen als de app via Chrome geïnstalleerd is)
+if('launchQueue' in window) launchQueue.setConsumer(async p=>{
+  if(!p.files || !p.files.length) return;
+  await startKlaar; const g = p.files[0]; openBestand(await g.getFile(), 'nieuw', g);
+});
+// trackpad: Safari meldt knijpen als gesture-gebeurtenis, Chrome als wiel met ctrlKey (dat werkte al)
+let knijpSchaal = 1;
+document.addEventListener('gesturestart', e=>{ if(OP_MAC){ knijpSchaal = 1; } });
+document.addEventListener('gesturechange', e=>{
+  if(!OP_MAC || !doc || e.target!==weergave) return;
+  zetZoom(zicht.schaal*e.scale/knijpSchaal, e.clientX-doekLinks, e.clientY-doekBoven); knijpSchaal = e.scale;
+});
+// venster verlaten: spatie loslaten (anders blijft hij hangen na ⌘Tab) en meteen bewaren
+window.addEventListener('blur', ()=>{ spatie = false; muisVorm(); if(doc && !haal && !zwevend) bewaarNu(); });
+function muisVorm(){ if(OP_MAC) weergave.style.cursor = (spatie || inst.tool==='hand') ? 'grab' : 'crosshair'; }
 
 async function zelftest(){
   const uit = [];
@@ -6046,6 +6544,36 @@ async function zelftest(){
       const t = new TextEncoder().encode('abc '.repeat(2000));
       const items = await leesZip(await blobNaarBytes(await maakZip([{naam:'t.txt', data:t, comprimeer:true}])));
       return items[0].methode===8 && items[0].crc===crc32(t) && items[0].inhoud.length===t.length && items[0].inhoud.every((v,i)=>v===t[i]);
+    });
+    await test('PSD heen en terug: lagen, kleurnummers, maat en beeld gelijk', async ()=>{
+      zetDoc(d); verzekerComposiet(); const voor = samenIdx.slice();
+      const r = await exportMaak({wat:'kleed', formaat:'psd', naam:'zt'}, niets, nooit);
+      const P = leesPsd(await blobNaarBytes(r.blob)), u = await psdNaarDoc(P, 'zt', {plat:false});
+      if(P.meldingen.size || u.vreemd.size || u.verschil) return 'meldingen '+[...P.meldingen].join()+' vreemd '+u.vreemd.size+' verschil '+u.verschil;
+      if(u.doc.palet.join()!==d.palet.join() || u.doc.pxcm!==d.pxcm) return 'palet of maat';
+      if(u.doc.lagen.map(l=>l.naam).join()!==d.lagen.map(l=>l.naam).join()) return 'namen '+u.doc.lagen.map(l=>l.naam).join();
+      zetDoc(u.doc); verzekerComposiet();
+      const gelijk = voor.every((v, i)=>v===samenIdx[i]); zetDoc(d); verzekerComposiet();
+      return gelijk && r.naam==='zt.psd';
+    });
+    await test('PSD: gelijke kleuren blijven aparte kleurnummers', ()=>{
+      const u = psdPaletUniek(['#d23c2a','#d23c2a','#d23c29','#ffffff','#ffffff','#000000','#000000']);
+      return new Set(u).size===7 && u[0]===0xd23c2a && u[2]===0xd23c29 && u[3]===0xffffff && u[5]===0;
+    });
+    await test('PSD PackBits: alle rijlengtes heen en terug', ()=>{
+      for(const n of [1,2,3,127,128,129,130,255,256,257,1000]) for(const f of [i=>7, i=>i&255, i=>(i>>1)&255, i=>(i%5<3 ? 9 : i&255)]){
+        const a = Uint8Array.from({length:n}, (_, i)=>f(i)), uit = new Uint8Array(n+(n>>7)+2), len = psdPakRij(a, n, uit, 0), t = new Uint8Array(n);
+        if(len > uit.length) return 'te lang bij '+n;
+        psdUitpakRij(uit, 0, len, t, 0, n); if(t.some((v, i)=>v!==a[i])) return 'fout bij '+n;
+      }
+      return true;
+    });
+    await test('PSD zonder ons palet: kleuren van het open kleed herkend', async ()=>{
+      const b = await blobNaarBytes(await maakPsd({r:{x0:0, y0:0, w:d.w, h:d.h}, naam:'zt', voortgang:niets, geannuleerd:nooit}));
+      const i = new TextDecoder('latin1').decode(b).indexOf('p3k:data'); b[i+4] = 120;       // p3k:data onleesbaar maken
+      const P = leesPsd(b); if(P.p3k) return 'palet toch gelezen';
+      const u = await psdNaarDoc(P, 'zt', {plat:false, bron:{palet:d.palet, rgb:psdPaletUniek(d.palet)}});
+      return u.vreemd.size===0 && u.verschil===0 && u.doc.lagen.length===d.lagen.length;
     });
     await test('PNG RGB hele kleed = composiet', async ()=>{
       const r = await exportMaak({wat:'kleed', formaat:'pngrgb', blok:1, maat:true, naam:'zt'}, niets, nooit);
