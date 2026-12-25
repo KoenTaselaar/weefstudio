@@ -588,7 +588,7 @@ const PXCM_STANDAARD = 14;        // Koens werkresolutie: ±14 rasterpunten per 
 const MAX_PX = 16e6;              // iPad Safari kan geen canvas boven ±16,7 miljoen px aan
 const MAX_ZIJDE = 9000;           // langste zijde in rasterpunten
 const UNDO_BUDGET = 200e6;        // geheugen voor ongedaan-stappen (bytes)
-const APP_VERSIE = '1.5';
+const APP_VERSIE = '1.5.1';
 const APP_NAAM = 'PAINT 3K';
 
 const BAYER = (()=>{
@@ -4517,7 +4517,7 @@ function recordNaarDoc(r){
   d.refLaag = (r.refLaag && d.lagen.some(l=>l.id===r.refLaag)) ? r.refLaag : null;
   d.vullingen = (r.vullingen||[]).filter(v=>v && v.rle && d.lagen.some(l=>l.id===v.laag));
   d.ref = r.ref||null;
-  d.gemaakt = r.gemaakt||Date.now(); d.gewijzigd = r.gewijzigd||Date.now();
+  d.gemaakt = r.gemaakt||Date.now(); d.gewijzigd = d.bewaard = r.gewijzigd||Date.now(); d.stand = standVan(d);
   return d;
 }
 function maakThumb(d){
@@ -4549,6 +4549,20 @@ function maakThumb(d){
 
 let bewaarTimer = null, bewaarBezig = false, bewaarBelofte = null, bewaarAfgebroken = 0;
 let opslagUit = false;           // zelftest: niets wegschrijven
+/* Hetzelfde kleed kan in twee vensters open staan (een tabblad en de app).
+   d.stand is wat er bij het laden of bewaren in de opslag stond: is hier niets
+   veranderd, dan schrijft dit venster niets weg. d.bewaard is de versie die
+   dit venster uit de opslag kent, het stempel in localStorage de versie die
+   het laatst bewaard is (ook tijdens het sluiten meteen te lezen; -1 is
+   verwijderd). Verschillen die twee, dan heeft een ander venster intussen
+   iets bewaard en schrijft dit venster daar niet overheen. */
+function leesStempel(id){ try{ return +localStorage.getItem('ws2_bewaard:'+id) || 0; }catch(e){ return 0; } }
+function zetStempel(id, t){ const k = 'ws2_bewaard:'+id; try{ localStorage.setItem(k, t); }catch(e){ try{ localStorage.removeItem(k); }catch(f){} } }
+function elders(d){ const t = leesStempel(d.id); return !!t && d.bewaard!==undefined && t!==d.bewaard; }
+function standVan(d){
+  return JSON.stringify([d.gewijzigd, d.naam, d.w, d.h, d.pxcm, d.palet, d.actief, d.kleur, d.kleur2, d.patronen.map(p=>Array.from(p)), d.verlopen, d.verloopActief, d.refLaag,
+    d.ref && [d.ref.dek, d.ref.zicht], d.lagen.map(l=>[l.id, l.naam, l.zicht, l.dek, l.slot, l.v||0])]);
+}
 function markeerGewijzigd(){
   if(!doc) return;
   doc.gewijzigd = Date.now();
@@ -4572,7 +4586,9 @@ async function bewaarNu(forceer){
   try{ await bewaarBelofte; }finally{ bewaarBelofte = null; }
 }
 async function bewaarDoc(d, forceer){
+  if(d.stand===standVan(d)) return dbDoe('meta', 'readwrite', s=>s.put(d.id, 'laatste')).catch(()=>{});   // hier is niets veranderd
   bewaarBezig = true;
+  let terug = null;                // mislukt het opslaan, dan gaat het stempel ook terug
   try{
     
     const lagen = [], versies = d.lagen.map(l=>l.v||0), nLagen = d.lagen.length;
@@ -4585,10 +4601,21 @@ async function bewaarDoc(d, forceer){
       lagen.push(laagRecord(l));
     }
     bewaarAfgebroken = 0;
-    const rec = docNaarRecord(d, lagen);
+    if(elders(d)){
+      if(d.gewijzigd===d.bewaard) return;            // hier alleen een andere kleur of laag gekozen: de nieuwere versie blijft staan
+      const wat = leesStempel(d.id) < 0 ? 'in een ander venster verwijderd' : 'ook in een ander venster veranderd';
+      d.id = maakId(); d.naam += ' (ander venster)'; d.bewaard = undefined; knoppenBij();   // allebei veranderd: dit venster gaat verder als kopie
+      toast('Dit kleed is '+wat+'. Hier ga je verder met een kopie: "'+d.naam+'"', true);
+    }
+    const rec = docNaarRecord(d, lagen), stand = standVan(d);
     const idx = indexRecord(d, maakThumb(d));
-    await dbDoe(['docs','index','meta'], 'readwrite', (docs, index, meta)=>{ docs.put(rec); index.put(idx); meta.put(d.id, 'laatste'); });
+    const was = d.bewaard, stempel = leesStempel(d.id); terug = ()=>{ d.bewaard = was; d.stand = undefined; zetStempel(d.id, stempel); };
+    await dbDoe(['docs','index','meta'], 'readwrite', (docs, index, meta)=>{
+      docs.put(rec); index.put(idx); meta.put(d.id, 'laatste');
+      d.bewaard = rec.gewijzigd; d.stand = stand; zetStempel(d.id, d.bewaard);       // nu al: bij het sluiten komt er geen 'klaar' meer
+    });
   }catch(e){
+    if(terug) terug();
     toast('Opslaan mislukt — is de opslag vol?', true);
   }finally{ bewaarBezig = false; }
 }
@@ -4599,8 +4626,9 @@ function adem(){
   });
 }
 async function bewaarDocRecord(d){
-  const rec = docNaarRecord(d), idx = indexRecord(d, maakThumb(d));
+  const rec = docNaarRecord(d), idx = indexRecord(d, maakThumb(d)), stand = standVan(d);
   await dbDoe(['docs','index'], 'readwrite', (docs, index)=>{ docs.put(rec); index.put(idx); });
+  d.bewaard = rec.gewijzigd; d.stand = stand; zetStempel(d.id, d.bewaard);
 }
 
 async function galerijLijst(){
@@ -4665,16 +4693,45 @@ function kaartMenu(it){
   }
   dialoogOpen(it.naam, vak, [{tekst:'Sluiten'}]);
 }
+/* Een kleed uit de opslag. Klopt het stempel niet met wat er staat, dan wordt er
+   net bewaard: even wachten en opnieuw lezen. Klopt het dan nog niet, dan is dat
+   bewaren nooit aangekomen en heeft de opslag gelijk. */
+async function laadRecord(id){
+  const lees = ()=>dbDoe('docs', 'readonly', s=>s.get(id));
+  let r = await lees(), t = leesStempel(id);
+  for(let i=0; i<3 && r && t && t!==r.gewijzigd; i++){ await new Promise(k=>setTimeout(k, 150)); t = leesStempel(id); r = await lees(); }
+  if(r && t && t!==r.gewijzigd && t===leesStempel(id)) zetStempel(id, r.gewijzigd);
+  return r;
+}
+// dit venster komt weer naar voren: is het kleed elders veranderd en hier niet, laat dan de nieuwste versie zien
+async function haalNieuwste(){
+  const d = doc; if(!d || opslagUit) return;
+  const niet = ()=>doc!==d || d.gewijzigd!==d.bewaard || haal || zwevend || kpBezig || opslagUit || document.hidden || !el('galerijScherm').hidden || el('dialoog').classList.contains('open');
+  let ix = null; try{ ix = await dbDoe('index', 'readonly', s=>s.get(d.id)); }catch(e){}
+  if(!ix || niet()) return;
+  if(ix.naam!==d.naam){ d.naam = ix.naam; knoppenBij(); }        // hernoemd in de galerij van het andere venster
+  if(!elders(d)){                  // schreef een venster met een oudere PAINT 3K er een oude versie overheen? zet deze terug
+    if(ix.gewijzigd < d.bewaard){ d.stand = undefined; bewaarNu(); }
+    return;
+  }
+  let r = null; try{ r = await laadRecord(d.id); }catch(e){}
+  if(!r || niet() || !elders(d)) return;
+  const beeld = Object.assign({}, zicht);
+  zetDoc(recordNaarDoc(r));
+  if(r.w===d.w && r.h===d.h){ passendNodig = false; Object.assign(zicht, beeld); vraagTeken(); }   // zoom en plek blijven staan
+  toast('Bijgewerkt: dit kleed is in een ander venster veranderd', true);
+}
 async function openDocId(id){
-  if(doc && doc.id===id){ galerijVerberg(); return; }
+  if(doc && doc.id===id){ galerijVerberg(); haalNieuwste(); return; }
   let r = null;
-  try{ r = await dbDoe('docs', 'readonly', s=>s.get(id)); }catch(e){}
+  try{ r = await laadRecord(id); }catch(e){}
   if(!r){ toast('Dit kleed kan niet geladen worden'); return; }
   if(doc) await bewaarNu(true);
   zetDoc(recordNaarDoc(r));
 }
 async function docVerwijder(id){
   await dbDoe(['docs','index','meta'], 'readwrite', (d, i, m)=>{ d.delete(id); i.delete(id); });
+  zetStempel(id, -1);              // staat het nog open in een ander venster, dan zet dat het niet stil terug
   if(doc && doc.id===id){ doc = null; el('kGalTerug').hidden = true; }
 }
 async function docDupliceer(id){
@@ -6317,7 +6374,9 @@ async function start(){
   maatCanvas();
   if(window.ResizeObserver) new ResizeObserver(maatCanvas).observe(el('doekvak'));
   window.addEventListener('resize', maatCanvas);
-  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) bewaarNu(true); });
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) bewaarNu(true); else haalNieuwste(); });
+  window.addEventListener('focus', ()=>haalNieuwste());
+  window.addEventListener('storage', e=>{ if(doc && e.key==='ws2_bewaard:'+doc.id) haalNieuwste(); });
   window.addEventListener('pagehide', ()=>bewaarNu(true));
   el('kGalerij').addEventListener('click', galerijToon);
   el('kGalNieuw').addEventListener('click', nieuwDoekDialoog);
@@ -6328,7 +6387,7 @@ async function start(){
       exportKlaarDialoog(r.blob, r.naam, r.aantal+' kleden in één bestand. '+(OP_MAC ? 'Klik op Bewaar… en kies bijvoorbeeld iCloud Drive.' : 'Tik op Delen en kies "Bewaar in Bestanden" (of iCloud Drive).')+' Terugzetten: Galerij › Importeer met dit bestand.');
     }catch(e){ toast(e && e.message ? e.message : 'Reservekopie mislukt'); }
   });
-  el('kGalTerug').addEventListener('click', ()=>{ if(doc) galerijVerberg(); });
+  el('kGalTerug').addEventListener('click', ()=>{ if(doc){ galerijVerberg(); haalNieuwste(); } });
   schuifBij();
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
 
@@ -6339,7 +6398,7 @@ async function start(){
   try{ laatste = await dbDoe('meta', 'readonly', s=>s.get('laatste')); }catch(e){}
   if(laatste){
     try{
-      const r = await dbDoe('docs', 'readonly', s=>s.get(laatste));
+      const r = await laadRecord(laatste);
       if(r){ zetDoc(recordNaarDoc(r)); return; }
     }catch(e){}
   }
