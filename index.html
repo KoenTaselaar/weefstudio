@@ -186,7 +186,7 @@ input[type=number]{ width:90px; }
 .vkChip small{ position:absolute; right:2px; bottom:0; font-size:9px; color:#000c; }
 .vkChip.donker small{ color:#fffc; }
 .vkPalet{ display:grid; grid-template-columns:repeat(10, 1fr); gap:4px; margin:6px 0; }
-.vkStaal{ aspect-ratio:1; border-radius:6px; border:1px solid #0008; }
+.vkStaal{ position:relative; aspect-ratio:1; border-radius:6px; border:1px solid #0008; }
 
 
 #galerijScherm{ position:absolute; inset:0; background:var(--bg); z-index:40; display:flex; flex-direction:column; }
@@ -198,7 +198,7 @@ input[type=number]{ width:90px; }
 #galNotitie.let{ color:#ffb14a; }
 .uitleg.let{ color:#ffb14a; }
 #galNotitie b{ color:var(--tekst); }
-#galerijLijst{ flex:1; overflow-y:auto; padding:16px; display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:16px; align-content:start; touch-action:pan-y; }
+#galerijLijst{ flex:1; overflow-y:auto; padding:16px; display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:16px; align-content:start; grid-auto-rows:max-content; touch-action:pan-y; }
 .kaart{ background:var(--paneel); border-radius:14px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 2px 10px #0006; }
 .kaart .thumb{ aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:#35353a; padding:12px; }
 .kaart img{ max-width:100%; max-height:100%; image-rendering:pixelated; box-shadow:0 3px 12px #000a; }
@@ -222,9 +222,9 @@ input[type=number]{ width:90px; }
 .anker{ display:grid; grid-template-columns:repeat(3, 34px); gap:4px; }
 .anker button{ width:34px; height:34px; border-radius:6px; border:0; background:var(--knop); }
 .anker button.actief{ background:var(--accent); }
-table.garens{ width:100%; border-collapse:collapse; font-size:13px; }
-table.garens td{ padding:6px 4px; border-bottom:1px solid #ffffff12; }
-table.garens .sw{ width:26px; height:26px; border-radius:6px; border:1px solid #0008; display:block; }
+table.kleuren{ width:100%; border-collapse:collapse; font-size:13px; }
+table.kleuren td{ padding:6px 4px; border-bottom:1px solid #ffffff12; }
+table.kleuren .sw{ width:26px; height:26px; border-radius:6px; border:1px solid #0008; display:block; }
 .balk{ height:8px; background:#fff3; border-radius:4px; overflow:hidden; min-width:60px; }
 .balk i{ display:block; height:100%; background:var(--accent); }
 #patGrid{ display:grid; grid-template-columns:repeat(8, 34px); gap:2px; }
@@ -531,22 +531,22 @@ body.uiWeg #bovenbalk, body.uiWeg #onderbalk, body.uiWeg #zijbalk, body.uiWeg #s
           <p><b>Gebaren</b></p>
           <p>Eén vinger tekent (of schuift na Pencil-gebruik). Twee vingers: knijpen = zoomen en schuiven. Twee vingers tikken = ongedaan, drie = opnieuw. Vier vingers tikken verbergt de balken, als dat aanstaat bij Instellingen.</p>
           <p>Verloopstift en verloopvul gebruiken het actieve verloop (onder Stiften of Vullen): elk verloop heeft zijn eigen kleuren en er zijn zes stijlen. Zonder gekozen kleuren lopen ze vanaf de actieve kleur door het palet.</p>
-          <p>Vullen over lagen: zet je lijnlaag via het laagmenu als referentie, dan begrenzen alleen die lijnen het vullen, op welke laag je ook werkt. Zonder referentie onthoudt de app elk glitter- of verloopvlak (ook op andere lagen), zodat een tik erin het hele vlak opnieuw vult.</p>
-          <p>Exporteren (Acties › Delen): kies wat (hele kleed, selectie, per laag), het formaat en de maat; tik op Maak bestand en daarna op Delen. Meer bestanden tegelijk komen als één zip.</p>
+          <p>Vullen over lagen: zet je lijnlaag via het laagmenu als referentie, dan begrenzen alleen die lijnen het vullen, op welke laag je ook werkt. Zonder referentie onthoudt de app de laatste 24 glitter- en verloopvlakken (ook op andere lagen), zodat een tik erin het hele vlak opnieuw vult.</p>
+          <p>Exporteren (Acties › Delen): kies wat (hele kleed, selectie, per laag), het formaat en de maat; tik op Maak bestand en daarna op Delen (op de Mac: Bewaar…). Meer bestanden tegelijk komen als één zip.</p>
           <p>PSD met lagen is voor Photoshop, Photopea en Affinity: lagen, namen, maat en kleurnummers gaan mee, ook weer terug. Dekking wordt een raster van echte gaten, dus er ontstaan nooit mengkleuren. Teken in een ander programma met het potlood, niet met een zacht penseel. Je kleed in de galerij blijft het origineel: patronen, verlopen en het vulgeheugen passen niet in een PSD.</p>
-          <p>Op de Mac: sleep een bestand op het venster om het te openen (⌥ erbij = als laag). ⌘S bewaart als PSD, daarna steeds in hetzelfde bestand; ⇧⌘S kiest een nieuw bestand.</p>
-          <p>PNG geïndexeerd is het standaardformaat voor het TextielLab: elk rasterpunt is een kleurnummer, het palet staat in kleurvolgorde in het bestand en de maat in cm zit erin. Importeer je zo'n bestand weer (Galerij › Importeer voor een nieuw kleed, Acties › Toevoegen › Afbeelding als laag), dan komen kleurnummers, palet en dichtheid ongewijzigd terug. BMP 8 bits is hetzelfde zonder compressie, voor weefsoftware die geen PNG leest; ook dat leest de app weer in. "Per kleur" geeft per gebruikte kleur een doorzichtige PNG (in kleur of zwart, voor zeefdruk en maskers). Elke zip bevat ook de kleurenlijst: per kleur punten, procent en cm² als CSV, JSON en GPL-palet; die lijst is ook los te exporteren. SVG geeft per kleur een vectorpad dat de rasterpunten exact volgt, met de maat in mm: voor vinyl- en lasersnijden, plotters en drukwerk op elke grootte. PDF op ware grootte (of 1:2, 1:5, 1:10) is om te printen bij een copyshop of op een plotter; het palet en de kleurnummers zitten erin, de blokken blijven scherp.</p>
+          <p>Op de Mac: sleep een bestand op het venster om het te openen (⌥ erbij = als laag). ⌘S bewaart als PSD, daarna steeds in hetzelfde bestand; ⇧⌘S kiest een nieuw bestand. Open je een PSD die al in je galerij staat, dan ga je verder met dat kleed. Wil je het bestand als nieuw kleed, kies dan Importeer in de galerij.</p>
+          <p>PNG geïndexeerd is het standaardformaat voor het TextielLab: elk rasterpunt is een kleurnummer, het palet staat in kleurvolgorde in het bestand en de maat in cm zit erin. Importeer je zo'n bestand weer als nieuw kleed (Galerij › Importeer), dan komen kleurnummers, palet en dichtheid ongewijzigd terug. Als laag (Acties › Toevoegen › Afbeelding als laag) krijgt elke kleur het nummer uit het kleed dat open staat. BMP 8 bits is hetzelfde zonder compressie, voor weefsoftware die geen PNG leest; ook dat leest de app weer in. "Per kleur" geeft per gebruikte kleur een doorzichtige PNG (in kleur of zwart, voor zeefdruk en maskers). Elke zip bevat ook de kleurenlijst: per kleur punten, procent en cm² als CSV, JSON en GPL-palet; die lijst is ook los te exporteren. SVG geeft per kleur een vectorpad dat de rasterpunten exact volgt, met de maat in mm: voor vinyl- en lasersnijden, plotters en drukwerk op elke grootte. PDF op ware grootte (of 1:2, 1:5, 1:10) is om te printen bij een copyshop of op een plotter; het palet en de kleurnummers zitten erin, de blokken blijven scherp.</p>
           <p>Tekst (de T in de bovenbalk, of Acties › Toevoegen › Tekst…): typ een tekst, kies een lettertype van het apparaat of laad een eigen lettertype (ttf, otf, woff; het wordt bewaard), zet de hoogte in rasterpunten en de dikte (dun, normaal, dik). De letters worden hard afgekapt tot rasterpunten in de actieve kleur en komen als eigen laag zwevend op het doek: verplaats, schaal of draai, dan Klaar.</p>
           <p>Voor het getouw (bij PNG en BMP van het hele kleed of een selectie): "dichtheid anders" rekent het ontwerp om naar een andere dichtheid, ook ongelijk in breedte en hoogte (bijvoorbeeld 14 × 12 per cm), met naaste buur of de meerderheid per blok. "Stroken" deelt een breed kleed op in panelen van hooguit zoveel cm met overlap, elk een eigen bestand; de snijlijnen staan in panelen.csv en in de kleurenlijst. Dit is rekenwerk op rasterpunten, geen weefsimulatie.</p>
           <p>Stil houden vóór je beweegt = kleur oppikken. Stil houden ná een haal = de haal wordt een strakke lijn, cirkel of rechthoek; blijf vasthouden en sleep het eindpunt.</p>
           <p><b>Zijbalk</b></p>
           <p>Bovenste schuif = dikte, onderste = dekking als weefraster (50% = om-en-om kleurmix). De dikte is ook de korrel: blokgrootte van spuitbus, glitter, verloopvul en dekking, en de patroonmaat van de bindingen. Het vierkantje is de pipet.</p>
           <p><b>Kleuren</b></p>
-          <p>Maximaal 64 kleuren per tekening; het TextielLab weeft er hooguit 28 in één kleed. Een kleur aanpassen verandert alles wat ermee getekend is (kleurwissel) — of maak er een nieuwe kleur van.</p>
+          <p>Maximaal 64 kleuren per tekening; het TextielLab weeft er hooguit 28 in één kleed. Pas je een kleur aan die al gebruikt is, dan komt er een nieuwe kleur bij. Vink je kleurwissel aan, dan verandert alles wat ermee getekend is.</p>
           <p><b>Lagen</b></p>
           <p>Dekking van een laag is ook een weefraster. Alpha-slot: alleen tekenen waar de laag al iets heeft.</p>
           <p><b>Toetsenbord</b></p>
-          <p>B stift · E gum · G vullen · S selectie · V transformeer · T tekst · I pipet · H hand · spatie ingedrukt = schuiven · L lagen · C kleuren · [ ] dikte · X spiegel · ⌘Z ongedaan · ⇧⌘Z opnieuw · ⌘S bewaar als PSD · ⌘O open · ⌘E exporteer · ⌘C/⌘X/⌘V kopiëren/knippen/plakken · ⇧⌘C zichtbaar beeld kopiëren · ⌘A alles · ⌘D opheffen · ⇧⌘I omkeren · ⌫ wissen · ⌘0 passend · ⌘1 100% · ⌘+ ⌘− zoomen · bij transformeren: pijltjes verplaatsen (⇧ = 10), Enter klaar, Esc annuleren</p>
+          <p>B stift · E gum · G vullen · S selectie · V transformeer · T tekst · I pipet · H hand · spatie ingedrukt = schuiven · L lagen · C kleuren · [ ] dikte · X spiegel · ⌘Z ongedaan · ⇧⌘Z opnieuw · ⌘S bewaar als PSD · ⇧⌘S in een nieuw bestand · ⌘O open · ⌘E exporteer · ⌘C/⌘X/⌘V kopiëren/knippen/plakken · ⇧⌘C zichtbaar beeld kopiëren · ⌘A alles · ⌘D opheffen · ⇧⌘I omkeren · ⌫ wissen · ⌘0 passend · ⌘1 100% · ⌘+ ⌘− zoomen · bij transformeren: pijltjes verplaatsen (⇧ = 10), Enter klaar, Esc annuleren · anders sluit Esc een venster of paneel en heft het de selectie op · rechtermuisknop = kleur oppikken, middelste knop = schuiven</p>
           <p><b>Foutlog</b></p>
           <p>Gaat er iets mis, dan komt het hier terecht: <span id="foutlogInfo">geen meldingen</span>.
             <button class="knop" id="kFoutlogDelen">Foutlog delen</button> <button class="knop" id="kFoutlogWissen">Wissen</button></p>
@@ -588,7 +588,7 @@ const PXCM_STANDAARD = 14;        // Koens werkresolutie: ±14 rasterpunten per 
 const MAX_PX = 16e6;              // iPad Safari kan geen canvas boven ±16,7 miljoen px aan
 const MAX_ZIJDE = 9000;           // langste zijde in rasterpunten
 const UNDO_BUDGET = 200e6;        // geheugen voor ongedaan-stappen (bytes)
-const APP_VERSIE = '1.5.1';
+const APP_VERSIE = '1.5.2';
 const APP_NAAM = 'PAINT 3K';
 
 const BAYER = (()=>{
@@ -705,6 +705,7 @@ function isLicht(hex){
 }
 
 function nlGetal(v, dec=1){ return v.toFixed(dec).replace('.', ','); }
+function dichtTekst(v){ return String(Math.round(v*100)/100).replace('.', ','); }      // 14,17 blijft 14,17 en 14 blijft 14
 function klem(v, a, b){ return v < a ? a : (v > b ? b : v); }
 function cmTekst(px){ return nlGetal(px / doc.pxcm, (px/doc.pxcm) < 10 ? 1 : 0) + ' cm'; }
 
@@ -2327,7 +2328,7 @@ function plak(){
   const map = new Uint8Array(256);
   const pRgb = doc.palet.map(hexNaarRgb);
   for(let i=0;i<k.palet.length;i++){
-    let j = doc.palet.indexOf(k.palet[i]);
+    let j = doc.palet[i]===k.palet[i] ? i : doc.palet.indexOf(k.palet[i]);      // zelfde nummer eerst: twee garens kunnen dezelfde kleur hebben
     if(j<0){
       const [r,g,b] = hexNaarRgb(k.palet[i]);
       let best=Infinity; j=0;
@@ -2640,6 +2641,7 @@ function spiegelPunten(x, y){
 weergave.addEventListener('pointerdown', e=>{
   if(!doc) return;
   e.preventDefault();
+  if(document.activeElement) document.activeElement.blur();      // een veld houdt anders de sneltoetsen vast
   if(paneelActief && paneelActief!=='lagen') paneelSluit();
   try{ weergave.setPointerCapture(e.pointerId); }catch(err){  }
   const [px,py] = schermPos(e);
@@ -3002,6 +3004,8 @@ weergave.addEventListener('dblclick', e=>e.preventDefault());
 
 document.addEventListener('gesturestart', e=>e.preventDefault());
 document.addEventListener('gesturechange', e=>e.preventDefault());
+document.addEventListener('wheel', e=>{ if(e.ctrlKey) e.preventDefault(); }, {passive:false});       // knijpen naast het doek vergroot anders de hele app
+document.addEventListener('change', e=>{ const t = e.target; if(/^(range|checkbox)$/.test(t.type) && !t.matches(':focus-visible')) t.blur(); });     // na een schuif of vinkje doen de sneltoetsen het weer
 document.addEventListener('touchmove', e=>{ if(e.target===weergave || e.touches.length > 1) e.preventDefault(); }, {passive:false});
 
 weergave.addEventListener('wheel', e=>{
@@ -3026,6 +3030,7 @@ function haalAfbreken(){
   if(h.soort==='haal' || h.soort==='vorm' || h.soort==='verloopvul'){
     if(strokeBbox.actief) herstelRect(h.laag, strokeKopie, strokeBbox);
     if(h.prevBbox) herstelRect(h.laag, strokeKopie, h.prevBbox);
+    laagVersie(h.laag); bewaarStraks();              // is er net bewaard, dan staat deze afgebroken haal nog in de opslag
   }else if(h.soort==='sel'){
     selVoorvertoning = null;
   }else if(h.soort==='transform'){
@@ -3071,8 +3076,20 @@ function haalCommit(){
 }
 
 document.addEventListener('keydown', e=>{
-  if(!doc) return;
-  if(e.key==='Escape' && el('dialoog').classList.contains('open')){ e.preventDefault(); dialoogSluit(); return; }
+  if((e.metaKey || e.ctrlKey) && /^[so]$/i.test(e.key)) e.preventDefault();      // anders bewaart Chrome de webpagina zelf
+  const vensterOpen = el('dialoog').classList.contains('open');
+  if(e.key==='Escape' && vensterOpen){ e.preventDefault(); dialoogSluit(); return; }
+  if((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='s'){       // ⌘S doet het altijd, of zegt waarom het nu niet kan
+    if(e.repeat) return;
+    if(vensterOpen) toast('Sluit eerst dit venster, dan kun je bewaren');
+    else if(!doc) toast('Open eerst een kleed, dan kun je het bewaren');
+    else{ if(e.target.blur) e.target.blur(); bewaarPsd(e.shiftKey); }       // een veld waar je nog in typt telt mee
+    return;
+  }
+  if(!doc || !el('galerijScherm').hidden){            // in de galerij niet doorwerken op het kleed dat erachter ligt
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase()==='o' && !vensterOpen) openKiezer();
+    return;
+  }
   const doel = e.target;
   if(doel && (doel.tagName==='INPUT' || doel.tagName==='TEXTAREA' || doel.isContentEditable)) return;
   if(el('dialoog').classList.contains('open')) return;
@@ -3080,7 +3097,6 @@ document.addEventListener('keydown', e=>{
   if(k===' '){ spatie = true; muisVorm(); e.preventDefault(); return; }
   if(cmd){
     if(haal) return;
-    if(k==='s'){ e.preventDefault(); bewaarPsd(e.shiftKey); return; }
     if(k==='o'){ e.preventDefault(); openKiezer(); return; }
     if(k==='e'){ e.preventDefault(); exportDialoog(); return; }
     if(k==='z' && !e.shiftKey){ e.preventDefault(); ongedaan(); }
@@ -3177,7 +3193,7 @@ function zetTool(t){
   }
   if(haal) haalCommit();
   if(zwevend && t!=='transformeer') transformKlaar(false);
-  if(t!=='pipet') vorigeTool = inst.tool;
+  if(inst.tool!=='pipet') vorigeTool = inst.tool;       // na de pipet terug naar waar je vandaan kwam
   inst.tool = t; bewaarInst();
   if(t==='transformeer' && !transformStart()){ inst.tool = vorigeTool; }
   paneelSluit();
@@ -3608,7 +3624,7 @@ function laagSleepStart(e, rij){
   e.preventDefault(); e.stopPropagation();
   const vak = el('lagenLijst'), van = +rij.dataset.i;
   rij.classList.add('sleep');
-  const greep = e.currentTarget;
+  const greep = vak;               // de lijst volgt de aanwijzer: de rij zelf wordt onderweg verplaatst en raakt hem dan kwijt
   try{ greep.setPointerCapture(e.pointerId); }catch(err){  }
   const beweeg = ev=>{
     const rijen = [...vak.querySelectorAll('.laag')].filter(r=>r!==rij);
@@ -4082,6 +4098,7 @@ function dialoogOpen(titel, inhoud, knoppen, bijSluiten){
     rij.appendChild(b);
   });
   v.appendChild(rij);
+  if(document.activeElement && !v.contains(document.activeElement)) document.activeElement.blur();      // Enter drukt anders op de knop erachter
   el('dialoog').classList.add('open');
 }
 function dialoogSluit(){
@@ -4177,7 +4194,8 @@ function bijsnijdDialoog(){
   for(let y=0;y<3;y++) for(let x=0;x<3;x++){ const b = maak('button'); if(x===1&&y===1) b.classList.add('actief');
     b.addEventListener('click', ()=>{ anker.querySelectorAll('button').forEach(q=>q.classList.remove('actief')); b.classList.add('actief'); ax = x/2; ay = y/2; }); anker.appendChild(b); }
   ankerRij.appendChild(anker);
-  const bij = ()=>{ const d = +inD.value||doc.pxcm; const w = Math.round((+inB.value||0)*d), h = Math.round((+inH.value||0)*d);
+  const wasB = inB.value, wasH = inH.value;            // niet aangeraakt = de echte maat, niet de afgeronde centimeters
+  const bij = ()=>{ const d = +inD.value||doc.pxcm; const w = Math.round((inB.value===wasB ? doc.w/doc.pxcm : +inB.value||0)*d), h = Math.round((inH.value===wasH ? doc.h/doc.pxcm : +inH.value||0)*d);
     hint.textContent = `${w} × ${h} rasterpunten (nu ${doc.w} × ${doc.h})`; return [w,h,d]; };
   [inB,inH,inD].forEach(i=>i.addEventListener('input', bij)); bij();
   vak.append(r1, r2, schaal, ankerRij, hint);
@@ -4451,16 +4469,17 @@ function dbOpen(){
       if(!db.objectStoreNames.contains('index')) db.createObjectStore('index', {keyPath:'id'});
       if(!db.objectStoreNames.contains('meta')) db.createObjectStore('meta');
     };
-    rq.onsuccess = ()=>res(rq.result);
-    rq.onerror = ()=>rej(rq.error);
+    rq.onsuccess = ()=>{ rq.result.onclose = ()=>{ dbBelofte = null; }; res(rq.result); };       // verbinding kwijt (iPad, lang op de achtergrond): de volgende keer opnieuw openen
+    rq.onerror = ()=>{ dbBelofte = null; rej(rq.error); };
   });
   return dbBelofte;
 }
-function dbDoe(stores, modus, fn){
+function dbDoe(stores, modus, fn, weer){
   const lijst = Array.isArray(stores) ? stores : [stores];
   return dbOpen().then(db=> new Promise((res, rej)=>{
-    const tx = db.transaction(lijst, modus);
+    let tx; try{ tx = db.transaction(lijst, modus); }catch(e){ dbBelofte = null; if(weer) rej(e); else dbDoe(stores, modus, fn, true).then(res, rej); return; }
     const rq = fn(...lijst.map(n=>tx.objectStore(n)));
+    if(modus==='readwrite' && tx.commit) tx.commit();          // meteen vastleggen: ook als het venster nu dichtgaat
     tx.oncomplete = ()=>res(rq && rq.result);
     tx.onerror = ()=>rej(tx.error);
     tx.onabort = ()=>rej(tx.error);
@@ -4568,9 +4587,10 @@ function markeerGewijzigd(){
   doc.gewijzigd = Date.now();
   bewaarStraks();
 }
-function bewaarStraks(){
-  clearTimeout(bewaarTimer);
-  bewaarTimer = setTimeout(()=>bewaarNu(), 2500);
+let bewaarSinds = 0;               // sinds wanneer er iets te bewaren is
+function bewaarStraks(){            // na 2,5 s rust; wie door blijft tekenen wordt om de 12 s bewaard
+  clearTimeout(bewaarTimer); bewaarSinds = bewaarSinds || Date.now();
+  bewaarTimer = setTimeout(()=>bewaarNu(), klem(bewaarSinds+12000-Date.now(), 250, 2500));
 }
 async function bewaarNu(forceer){
   if(!doc || opslagUit) return;
@@ -4580,13 +4600,26 @@ async function bewaarNu(forceer){
     transformKlaar(false);
   }
   if(forceer && haal) haalCommit();
-  if(bewaarBelofte){ try{ await bewaarBelofte; }catch(e){} }
+  // 'meteen' (het venster gaat dicht) wacht nergens op: na deze beurt is er geen volgende
+  if(bewaarBelofte && forceer!=='meteen'){ try{ await bewaarBelofte; }catch(e){} if(forceer && zwevend) transformKlaar(false); }       // intussen iets opgetild? anders komt er een gat in de opslag
   if(!doc) return;
-  bewaarBelofte = bewaarDoc(doc, forceer);
-  try{ await bewaarBelofte; }finally{ bewaarBelofte = null; }
+  const b = bewaarBelofte = bewaarDoc(doc, forceer);
+  try{ return await b; }finally{ if(bewaarBelofte===b) bewaarBelofte = null; }
+}
+/* Vóór er een ander kleed in beeld komt: eerst bewaren wat hier open staat. Lukt dat
+   niet, dan gaat het niet stil verloren: de app vraagt of je toch verder wilt. */
+let magWeg = null;                 // 'Toch verder' geldt voor dit kleed zoals het toen was
+async function eerstBewaren(){
+  const d = doc, g = d && d.gewijzigd; if(!d || (magWeg && magWeg.d===d && magWeg.g===g)) return true;
+  if(await bewaarNu(true)===false){
+    const tekst = '"'+d.naam+'" kan nu niet bewaard worden. Misschien is de opslag vol. Ga je toch verder, dan ben je de laatste wijzigingen aan dit kleed kwijt. Blijf je hier, dan kun je het eerst als bestand bewaren via Acties › Delen.';
+    if(!await new Promise(res=>dialoogOpen('Dit kleed is niet bewaard', maak('p', '', tekst), [{tekst:'Toch verder', gevaar:true, actie:()=>{ res(true); }}, {tekst:'Blijf hier', primair:true}], ()=>res(false)))) return false;
+    magWeg = {d, g:d.gewijzigd};
+  }else if(doc===d && (haal || d.gewijzigd!==g)) bewaarNu('meteen');      // tijdens het bewaren doorgetekend: die streep gaat nog mee, zonder wachten
+  return true;
 }
 async function bewaarDoc(d, forceer){
-  if(d.stand===standVan(d)) return dbDoe('meta', 'readwrite', s=>s.put(d.id, 'laatste')).catch(()=>{});   // hier is niets veranderd
+  if(d.stand===standVan(d)){ bewaarSinds = 0; return dbDoe('meta', 'readwrite', s=>s.put(d.id, 'laatste')).catch(()=>{}); }   // hier is niets veranderd
   bewaarBezig = true;
   let terug = null;                // mislukt het opslaan, dan gaat het stempel ook terug
   try{
@@ -4594,7 +4627,7 @@ async function bewaarDoc(d, forceer){
     const lagen = [], versies = d.lagen.map(l=>l.v||0), nLagen = d.lagen.length;
     const rustig = !forceer && bewaarAfgebroken < 3;
     for(const l of d.lagen){
-      if(rustig) await adem();
+      if(rustig){ await adem(); if(d.stand===standVan(d)){ bewaarBezig = false; return; } }     // intussen al bewaard door 'meteen'
       if(d !== doc){ bewaarBezig = false; return; }     // intussen van kleed gewisseld
       
       if(!forceer && (zwevend || d.lagen.length!==nLagen || d.lagen.some((q,i)=>(q.v||0)!==versies[i]))){ bewaarBezig = false; bewaarAfgebroken++; bewaarStraks(); return; }
@@ -4607,7 +4640,7 @@ async function bewaarDoc(d, forceer){
       d.id = maakId(); d.naam += ' (ander venster)'; d.bewaard = undefined; knoppenBij();   // allebei veranderd: dit venster gaat verder als kopie
       toast('Dit kleed is '+wat+'. Hier ga je verder met een kopie: "'+d.naam+'"', true);
     }
-    const rec = docNaarRecord(d, lagen), stand = standVan(d);
+    const rec = docNaarRecord(d, lagen), stand = standVan(d); bewaarSinds = 0;
     const idx = indexRecord(d, maakThumb(d));
     const was = d.bewaard, stempel = leesStempel(d.id); terug = ()=>{ d.bewaard = was; d.stand = undefined; zetStempel(d.id, stempel); };
     await dbDoe(['docs','index','meta'], 'readwrite', (docs, index, meta)=>{
@@ -4617,6 +4650,8 @@ async function bewaarDoc(d, forceer){
   }catch(e){
     if(terug) terug();
     toast('Opslaan mislukt — is de opslag vol?', true);
+    clearTimeout(bewaarTimer); bewaarTimer = setTimeout(()=>bewaarNu(), 15000);          // straks nog een keer: misschien was het tijdelijk
+    return false;
   }finally{ bewaarBezig = false; }
 }
 function adem(){
@@ -4632,7 +4667,7 @@ async function bewaarDocRecord(d){
 }
 
 async function galerijLijst(){
-  try{ return (await dbDoe('index', 'readonly', s=>s.getAll())) || []; }catch(e){ return []; }
+  try{ return (await dbDoe('index', 'readonly', s=>s.getAll())) || []; }catch(e){ return Object.assign([], {fout:e}); }
 }
 async function galerijToon(){
   if(doc){ if(zwevend) transformKlaar(false); if(haal) haalCommit(); paneelSluit(); await bewaarNu(); }
@@ -4640,7 +4675,8 @@ async function galerijToon(){
   lijst.sort((a,b)=>(b.gewijzigd||0)-(a.gewijzigd||0));
   const vak = el('galerijLijst');
   vak.innerHTML = '';
-  if(!lijst.length) vak.appendChild(maak('div', 'leegmelding', 'Nog geen kleden. Tik op "Nieuw kleed" om te beginnen, of importeer een PNG, PSD of projectbestand.'));
+  if(lijst.fout) vak.appendChild(maak('div', 'leegmelding', 'De opslag geeft geen antwoord. Sluit PAINT 3K helemaal en open het opnieuw, dan zie je je kleden weer.'));
+  else if(!lijst.length) vak.appendChild(maak('div', 'leegmelding', 'Nog geen kleden. Tik op "Nieuw kleed" om te beginnen, of importeer een PNG, PSD of projectbestand.'));
   for(const it of lijst){
     const k = maak('div', 'kaart');
     const th = maak('div', 'thumb');
@@ -4726,11 +4762,12 @@ async function openDocId(id){
   let r = null;
   try{ r = await laadRecord(id); }catch(e){}
   if(!r){ toast('Dit kleed kan niet geladen worden'); return; }
-  if(doc) await bewaarNu(true);
+  if(!await eerstBewaren()) return;
   zetDoc(recordNaarDoc(r));
 }
 async function docVerwijder(id){
-  await dbDoe(['docs','index','meta'], 'readwrite', (d, i, m)=>{ d.delete(id); i.delete(id); });
+  await dbDoe(['docs','index','meta'], 'readwrite', (d, i, m)=>{ d.delete(id); i.delete(id); m.delete('bestand:'+id); m.delete('herkomst:'+id); });
+  if(bestandGreep && bestandGreep.id===id) bestandGreep = null;
   zetStempel(id, -1);              // staat het nog open in een ander venster, dan zet dat het niet stil terug
   if(doc && doc.id===id){ doc = null; el('kGalTerug').hidden = true; }
 }
@@ -4800,11 +4837,10 @@ async function migreerOud(){
 
 function veiligeNaam(n){ return (n||'kleed').trim().replace(/[^\w\- ]+/g, '_') || 'kleed'; }
 
-function deelOfDownload(bestanden){
+async function deelOfDownload(bestanden){          // true = gedeeld of gedownload, false = deelmenu weggetikt
   if(!Array.isArray(bestanden)) bestanden = [bestanden];
   if(navigator.canShare && navigator.canShare({files:bestanden})){
-    navigator.share({files:bestanden}).catch(()=>{});
-    return;
+    try{ await navigator.share({files:bestanden}); return true; }catch(e){ return false; }
   }
   bestanden.forEach((bestand, i)=>{
     setTimeout(()=>{
@@ -4816,28 +4852,41 @@ function deelOfDownload(bestanden){
       setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 5000);
     }, i*500);
   });
+  return true;
+}
+/* Vervangt een versie van een ander apparaat dit kleed, dan gaat de koppeling met het
+   PSD-bestand mee naar "(vorige versie)": dáár zit het werk in dat in dat bestand staat. */
+async function koppelingMee(van, naar){
+  for(const s of ['bestand:', 'herkomst:']){
+    const w = await dbDoe('meta', 'readonly', m=>m.get(s+van));
+    await dbDoe('meta', 'readwrite', m=>{ m.delete(s+van); if(w) m.put(s==='herkomst:' ? Object.assign({}, w, {id:naar}) : w, s+naar); else m.delete(s+naar); });
+  }
 }
 async function importAlles(o){
-  if(doc) await bewaarNu(true);
+  if(!await eerstBewaren()) return;
   const bestaand = new Map((await galerijLijst()).map(i=>[i.id, i]));
-  let n = 0, over = 0, nieuwer = 0;
+  let n = 0, over = 0, nieuwer = 0, ouder = 0, mis = 0;
   for(const k of (o.kleden||[])){
     try{
       const oud = k.id && bestaand.get(k.id);
-      if(oud && (k.gewijzigd||0) <= (oud.gewijzigd||0)){ over++; continue; }
+      if(oud && (k.gewijzigd||0) <= (oud.gewijzigd||0)){ if((k.gewijzigd||0) < (oud.gewijzigd||0)) ouder++; else over++; continue; }
       const d = projectNaarDoc(k, k.naam||'kleed');
       if(oud){                                        // nieuwere versie van een ander apparaat: vervang, maar houd de oude als kopie
         const r = await dbDoe('docs', 'readonly', s=>s.get(k.id));
-        if(r){ const v = recordNaarDoc(r); v.id = k.id+'-vorig'; v.naam = r.naam+' (vorige versie)'; await bewaarDocRecord(v); }
+        if(r){
+          const v = recordNaarDoc(r), id = k.id+'-vorig', al = bestaand.get(id);
+          v.id = al && al.gewijzigd!==al.gemaakt ? maakId() : id;       // in die vorige versie is doorgetekend: laten staan
+          v.naam = r.naam+' (vorige versie)'; v.gemaakt = v.gewijzigd; await bewaarDocRecord(v); await koppelingMee(k.id, v.id);
+        }
       }
       if(k.id) d.id = k.id;
       d.gemaakt = k.gemaakt||Date.now(); d.gewijzigd = k.gewijzigd||Date.now();
       await bewaarDocRecord(d); if(oud) nieuwer++; else n++;
       if(doc && doc.id===d.id) zetDoc(d);
-    }catch(e){}
+    }catch(e){ mis++; }
   }
-  toast(n+' nieuw, '+nieuwer+' bijgewerkt, '+over+' ongewijzigd', true);
-  if(!doc) galerijToon();
+  toast(n+' nieuw, '+nieuwer+' bijgewerkt, '+over+' ongewijzigd'+(ouder ? ', '+ouder+' overgeslagen: in je galerij staat een nieuwere versie' : '')+(mis ? ', '+mis+' niet gelukt' : ''), true);
+  if(!doc || !el('galerijScherm').hidden) galerijToon();
 }
 function projectJson(d){
   return JSON.stringify({
@@ -4877,7 +4926,7 @@ async function importGeindexeerd(f){
     if(!b) return false;
     info = b.info; idx = b.idx;
   }
-  if(!(info.w>=1 && info.h>=1) || info.w*info.h > MAX_PX || info.w>MAX_ZIJDE || info.h>MAX_ZIJDE) return false;
+  if(!(info.w>=1 && info.h>=1) || info.w*info.h > MAX_PX || info.w>MAX_ZIJDE || info.h>MAX_ZIJDE) return {pxcm: pngPxcmPlausibel(info)};
   let modus = bestandModus;
   if(!doc) modus = 'nieuw';
   if(modus==='import' || modus==='project') modus = doc ? 'laag' : 'nieuw';
@@ -4927,23 +4976,23 @@ async function importIndexAlsNieuw(info, idx, naam){
   }
   if(!palet.length) palet.push('#f2ead8');
   if(palet.length < 2) palet.push('#1a1a1a');
-  const pRgb = palet.map(hexNaarRgb);
+  const pRgb = palet.map(hexNaarRgb); let weg = 0;
   for(let i=0;i<256;i++){
     if(map[i]>=0 || door[i] || !gebruikt[i] || !plte[i]) continue;
     const [r,g,b] = hexNaarRgb(plte[i]); let best = Infinity, j = 0;
     pRgb.forEach((c,ci)=>{ const a = redmean(r,g,b,c[0],c[1],c[2]); if(a<best){ best = a; j = ci; } });
-    map[i] = j;
+    map[i] = j; weg++;
   }
   const data = new Uint8Array(w*h);
   for(let i=0;i<idx.length;i++){ const v = idx[i]; data[i] = door[v] ? LEEG : (map[v]>=0 ? map[v] : 0); }
   const pxcm = pngPxcm(info);
-  if(doc) await bewaarNu(true);
+  if(!await eerstBewaren()) return false;
   const d = nieuwDoc(w, h, pxcm, palet, naam||'import');
   d.lagen = [ nieuweLaag('import', w, h, data), nieuweLaag('laag 1', w, h) ];
   d.actief = 1;
   zetDoc(d);
   bewaarNu();
-  toast('Geïndexeerd bestand geopend: '+palet.length+' kleuren, '+nlGetal(pxcm,0)+' per cm');
+  toast('Geïndexeerd bestand geopend: '+palet.length+' kleuren, '+dichtTekst(pxcm)+' per cm'+(weg ? '. Let op: '+weg+' kleuren pasten er niet meer bij en gingen naar de dichtstbijzijnde' : ''), !!weg);
 }
 function importIndexAlsLaag(info, idx){
   if(doc.lagen.length >= maxLagen()){ toast('Maximaal '+maxLagen()+' lagen bij dit formaat'); return; }
@@ -4952,7 +5001,7 @@ function importIndexAlsLaag(info, idx){
   const map = new Uint8Array(256);
   for(let i=0;i<256;i++){
     if(!plte[i]) continue;
-    let j = doc.palet.indexOf(plte[i]);
+    let j = doc.palet[i]===plte[i] ? i : doc.palet.indexOf(plte[i]);            // zelfde nummer eerst: twee garens kunnen dezelfde kleur hebben
     if(j<0){ const [r,g,b] = hexNaarRgb(plte[i]); let best = Infinity; j = 0; pRgb.forEach((c,ci)=>{ const a = redmean(r,g,b,c[0],c[1],c[2]); if(a<best){ best = a; j = ci; } }); }
     map[i] = j;
   }
@@ -5006,8 +5055,8 @@ function dichtstbijPerBak(r, g, b, pRgb, bakCache){
   return idx;
 }
 async function importAlsNieuw(img, naam, pxcmHint){
-  const pxcm = pxcmHint || (doc ? doc.pxcm : PXCM_STANDAARD);
-  const {w, h, px} = afbeeldingPixels(img, MAX_ZIJDE, MAX_ZIJDE, MAX_PX);
+  const {w, h, px} = afbeeldingPixels(img, MAX_ZIJDE, MAX_ZIJDE, MAX_PX), kleiner = w/img.naturalWidth;      // te groot: minder punten, zelfde centimeters
+  const pxcm = pxcmHint ? Math.round(pxcmHint*kleiner*100)/100 : (doc ? doc.pxcm : PXCM_STANDAARD);
   const exact = new Map(); let teVeel = false;
   for(let i=0;i<w*h;i++){
     const s = (px[i*4]<<16)|(px[i*4+1]<<8)|px[i*4+2], n = exact.get(s);
@@ -5040,13 +5089,13 @@ async function importAlsNieuw(img, naam, pxcmHint){
     for(let i=0;i<w*h;i++) data[i] = dichtstbijPerBak(px[i*4], px[i*4+1], px[i*4+2], pRgb, bakCache);
   }
   while(palet.length<2) palet.push('#1a1a1a');
-  if(doc) await bewaarNu(true);
+  if(!await eerstBewaren()) return;
   const d = nieuwDoc(w, h, pxcm, palet, naam||'import');
   d.lagen = [ nieuweLaag('import', w, h, data), nieuweLaag('laag 1', w, h) ];
   d.actief = 1;
   zetDoc(d);
   bewaarNu();
-  toast('Geïmporteerd met '+palet.length+' kleuren'+(teVeel ? ' (meer dan '+MAX_KLEUREN+' in het bestand: de meest gebruikte, de rest naar de dichtstbijzijnde)' : ''));
+  toast('Geïmporteerd met '+palet.length+' kleuren'+(teVeel ? ' (meer dan '+MAX_KLEUREN+' in het bestand: de meest gebruikte, de rest naar de dichtstbijzijnde)' : '')+(kleiner<1 ? '. Let op: het beeld is te groot en is verkleind van '+img.naturalWidth+' × '+img.naturalHeight+' naar '+w+' × '+h+' punten' : ''), kleiner<1);
 }
 function importAlsLaag(img){
   if(doc.lagen.length >= maxLagen()){ toast('Maximaal '+maxLagen()+' lagen bij dit formaat'); return; }
@@ -5082,7 +5131,7 @@ function zetRef(f){
   toast('Referentie geplaatst — dekking en zichtbaarheid onder Acties › Doek');
 }
 function projectNaarDoc(o, naam){
-    if(!(o.w>=8 && o.h>=8) || o.w*o.h > MAX_PX || o.w>MAX_ZIJDE || o.h>MAX_ZIJDE) throw new Error('maat buiten bereik');
+    if(!(o.w>=1 && o.h>=1) || o.w*o.h > MAX_PX || o.w>MAX_ZIJDE || o.h>MAX_ZIJDE) throw new Error('maat buiten bereik');
     const d = nieuwDoc(o.w, o.h, o.pxcm||PXCM_STANDAARD, o.palet, o.naam||naam);
     d.lagen = o.lagen.map(l=>{
       let data;
@@ -5108,7 +5157,7 @@ async function importProjectBestand(f){
     if(o.app==='weefstudio-reservekopie'){ await importAlles(o); return; }
     if(o.app!=='weefstudio') throw new Error('geen weefstudio-bestand');
     const d = projectNaarDoc(o, f.name.replace(/\.(weefstudio|paint3k)\.json$|\.json$/i, ''));
-    if(doc) await bewaarNu(true);
+    if(!await eerstBewaren()) return;
     zetDoc(d);
     bewaarNu();
     toast('Projectbestand geopend');
@@ -5764,7 +5813,7 @@ function leesPsd(b){
   const bronEind = p+4+v.getUint32(p); p += 4;
   while(p+12 <= bronEind && t4(p)==='8BIM'){
     const id = v.getUint16(p+4), nl = (b[p+6]+2)&~1, len = v.getUint32(p+6+nl), q = p+10+nl;
-    if(id===1005 && len>=16){ const x = v.getUint32(q)/65536/2.54; if(x>=4 && x<=40) uit.pxcm = Math.round(x*100)/100; }
+    if(id===1005 && len>=16){ const ppi = v.getUint32(q)/65536, x = ppi/2.54; if(x>=4 && x<=40 && ppi!==72 && ppi!==96) uit.pxcm = Math.round(x*100)/100; }      // 72 en 96 zijn schermwaarden, geen weefmaat
     if(id===1046 && len>=2 && modus===2) palet.length = Math.max(1, Math.min(256, v.getUint16(q)));
     if(id===1047 && len>=2) uit.transparant = v.getUint16(q);
     if(id===1060){
@@ -5939,18 +5988,19 @@ async function psdNaarDoc(P, naam, opties){     // opties = {plat, bron:{palet, 
   if(!lagen.length) lagen.push(nieuweLaag('import', w, h));
   d.lagen = lagen; d.actief = lagen.length-1;
   // controle: ziet het resultaat er hetzelfde uit als het platte beeld in het bestand?
-  let verschil = 0;
+  let verschil = 0; const idx = new Uint8Array(plat ? 0 : w*h);       // idx: het samengevoegde beeld in kleurnummers
   if(!plat){
     const q = await P.plat(), kz2 = psdKleurzoeker(palet, bron ? bron.rgb : null), boven = lagen.filter(L=>L.zicht).reverse();
     for(let y=0;y<h;y++) for(let x=0;x<w;x++){
       const i = y*w+x, br = (y&7)<<3; let k = -1;
       for(const L of boven){ const v = L.data[i]; if(v!==LEEG && dektHier(L.dek, br, x)){ k = v; break; } }
       if(k<0) k = P.p3k ? 0 : -1;
+      idx[i] = k<0 ? 0 : k;
       const want = kz2.zoek(q.R[i], q.G[i], q.B[i]);
       if(k!==want && !(k<0)) verschil++;
     }
   }
-  return {doc:d, vreemd:kz.vreemd, teVeel, verschil:verschil/(w*h), samengevoegd};
+  return {doc:d, vreemd:kz.vreemd, teVeel, verschil:verschil/(w*h), samengevoegd, idx};
 }
 
 const EXPORT_FORMATEN = [
@@ -6116,7 +6166,9 @@ function mimeVoor(naam){
 function exportDialoog(){
   if(!doc) return;
   rondAf();
-  if(!exportKeuze.naam) exportKeuze.naam = veiligeNaam(doc.naam);
+  // een ander kleed begint schoon: dichtheid, stroken en naam van het vorige gaan niet mee naar het lab
+  if(exportKeuze.kleed!==doc.id) Object.assign(exportKeuze, {kleed:doc.id, naam:'', dichtheidAan:false, pxcmX:0, pxcmY:0, panelenAan:false});
+  if(!exportKeuze.naam || exportKeuze.naamVan!==doc.naam){ exportKeuze.naam = veiligeNaam(doc.naam); exportKeuze.naamVan = doc.naam; }
   if(exportKeuze.wat==='selectie' && !selBbox) exportKeuze.wat = 'kleed';
   const vak = maak('div');
   const watRij = maak('div', 'rij'), watSeg = maak('div', 'seg klein');
@@ -6259,7 +6311,7 @@ function exportDialoog(){
       if(uitW*uitH > MAX_PX) tekst += ' — te groot, kies kleinere blokken';
       if(getouw && exportKeuze.dichtheidAan){
         const m = dichtheidMaat(r, exportKeuze.pxcmX, exportKeuze.pxcmY);
-        tekst = (m.w*blok)+' × '+(m.h*blok)+' pixels op '+nlGetal(exportKeuze.pxcmX,1)+' × '+nlGetal(exportKeuze.pxcmY,1)+' per cm ('+nlGetal(r.w/doc.pxcm,1)+' × '+nlGetal(r.h/doc.pxcm,1)+' cm, '+(exportKeuze.methode==='meerderheid' ? 'meerderheid per blok' : 'naaste buur')+')';
+        tekst = (m.w*blok)+' × '+(m.h*blok)+' pixels op '+dichtTekst(exportKeuze.pxcmX)+' × '+dichtTekst(exportKeuze.pxcmY)+' per cm ('+nlGetal(r.w/doc.pxcm,1)+' × '+nlGetal(r.h/doc.pxcm,1)+' cm, '+(exportKeuze.methode==='meerderheid' ? 'meerderheid per blok' : 'naaste buur')+')';
         if(m.w*blok*m.h*blok > MAX_PX) tekst += ' — te groot';
       }
       if(getouw && exportKeuze.panelenAan){
@@ -6270,7 +6322,7 @@ function exportDialoog(){
       if(f.id==='pngidx' || f.id==='bmp'){
         if(!telKleed) telKleed = garenTelling(exportRect('kleed'));
         const gebruikt = garensInGebruik(exportKeuze.wat==='selectie' ? garenTelling(r) : telKleed, true).length;
-        tekst += ' · '+doc.palet.length+' kleuren in het palet (alle nummers gaan mee), '+gebruikt+' in gebruik, '+(getouw && exportKeuze.dichtheidAan ? nlGetal(exportKeuze.pxcmX,1)+' × '+nlGetal(exportKeuze.pxcmY,1) : nlGetal(doc.pxcm,0))+' per cm in het bestand';
+        tekst += ' · '+doc.palet.length+' kleuren in het palet (alle nummers gaan mee), '+gebruikt+' in gebruik, '+(getouw && exportKeuze.dichtheidAan ? dichtTekst(exportKeuze.pxcmX)+' × '+dichtTekst(exportKeuze.pxcmY) : dichtTekst(doc.pxcm))+' per cm in het bestand';
         waarschuw = gebruikt > WEEF_KLEUREN;
         if(waarschuw) tekst += ' — meer dan '+WEEF_KLEUREN+' kleuren in gebruik: het TextielLab weeft er hooguit '+WEEF_KLEUREN+' in één kleed';
       }
@@ -6304,7 +6356,7 @@ function exportDialoog(){
       }
       const d = maak('button', 'knop primair', 'Delen');
       d.appendChild(icoon('deel'));
-      d.addEventListener('click', ()=>{ const t = exportTaak; if(t && t.blob){ deelOfDownload(new File([t.blob], t.naam, {type:mimeVoor(t.naam)})); if(/reservekopie/.test(t.naam)) reservekopieGemarkeerd(); } });
+      d.addEventListener('click', ()=>{ const t = exportTaak; if(t && t.blob){ deelOfDownload(new File([t.blob], t.naam, {type:mimeVoor(t.naam)})).then(ja=>{ if(ja && /reservekopie/.test(t.naam)) reservekopieGemarkeerd(); }); } });
       knoppen.append(s, d);
     }
   };
@@ -6343,7 +6395,7 @@ function exportKlaarDialoog(blob, naam, uitleg){
   vak.appendChild(st);
   dialoogOpen('Exporteren', vak, [
     {tekst:'Sluiten'},
-    {tekst:OP_MAC ? 'Bewaar…' : 'Delen', primair:true, actie:()=>{ const t = exportTaak; if(t && t.blob){ const gelukt = ()=>{ if(/reservekopie/.test(t.naam)){ reservekopieGemarkeerd(); if(!el('galerijScherm').hidden) galNotitieBij(1); } }; if(OP_MAC) bewaarOpSchijf(t.blob, t.naam).then(ja=>{ if(ja) gelukt(); }); else{ deelOfDownload(new File([t.blob], t.naam, {type:mimeVoor(t.naam)})); gelukt(); } } return false; }},
+    {tekst:OP_MAC ? 'Bewaar…' : 'Delen', primair:true, actie:()=>{ const t = exportTaak; if(t && t.blob){ const gelukt = ()=>{ if(/reservekopie/.test(t.naam)){ reservekopieGemarkeerd(); if(!el('galerijScherm').hidden) galNotitieBij(1); } }; if(OP_MAC) bewaarOpSchijf(t.blob, t.naam).then(ja=>{ if(ja) gelukt(); }); else deelOfDownload(new File([t.blob], t.naam, {type:mimeVoor(t.naam)})).then(ja=>{ if(ja) gelukt(); }); } return false; }},
   ], ()=>{ exportTaak = null; });
 }
 
@@ -6363,7 +6415,7 @@ function zetDoc(d){
   dbDoe('meta', 'readwrite', s=>s.put(d.id, 'laatste')).catch(()=>{});
 }
 async function maakNieuwDoc(w, h, pxcm, naam){
-  if(doc) await bewaarNu(true);
+  if(!await eerstBewaren()) return;
   const d = nieuwDoc(w, h, pxcm, STANDAARD_PALET, naam);
   zetDoc(d);
   bewaarNu();
@@ -6374,10 +6426,15 @@ async function start(){
   maatCanvas();
   if(window.ResizeObserver) new ResizeObserver(maatCanvas).observe(el('doekvak'));
   window.addEventListener('resize', maatCanvas);
-  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) bewaarNu(true); else haalNieuwste(); });
+  document.addEventListener('visibilitychange', ()=>{ if(document.hidden) bewaarNu('meteen'); else haalNieuwste(); });
   window.addEventListener('focus', ()=>haalNieuwste());
   window.addEventListener('storage', e=>{ if(doc && e.key==='ws2_bewaard:'+doc.id) haalNieuwste(); });
-  window.addEventListener('pagehide', ()=>bewaarNu(true));
+  window.addEventListener('pagehide', ()=>bewaarNu('meteen'));
+  window.addEventListener('beforeunload', e=>{
+    bewaarNu('meteen');            // komt iets eerder: een groot kleed heeft bij herladen net dat beetje tijd nodig
+    if(bewaarPsdBezig){ e.preventDefault(); e.returnValue = true; }       // er wordt nog een bestand geschreven: Chrome vraagt of je echt weg wilt
+  });
+  window.addEventListener('beforeunload', ()=>{ if(bewaarBezig && !bewaarPsdBezig) for(const tot = performance.now()+300; performance.now()<tot;); });      // Chrome haalt een groot kleed pas na die beurt op: is er werk onderweg, dan 0,3 s blijven staan
   el('kGalerij').addEventListener('click', galerijToon);
   el('kGalNieuw').addEventListener('click', nieuwDoekDialoog);
   el('kGalImport').addEventListener('click', ()=>bestandKies('nieuw'));   // in de galerij: altijd als nieuw kleed
@@ -6404,7 +6461,7 @@ async function start(){
   }
   const lijst = await galerijLijst();
   await galerijToon();
-  if(!lijst.length) nieuwDoekDialoog();
+  if(!lijst.length && !lijst.fout) nieuwDoekDialoog();
 }
 setTimeout(()=>{
   const los = window.navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
@@ -6418,14 +6475,67 @@ setTimeout(()=>{
 async function openBestand(f, modus, greep){
   bestandModus = modus;
   if(modus==='font'){ bestandModus = null; laadFontBestand(f); return; }
+  if(el('dialoog').classList.contains('open')) dialoogSluit();       // dat venster ging over het vorige kleed: een export stopt dan ook
   if(f.type==='application/json' || /\.json$/i.test(f.name)){ importProjectBestand(f); return; }
-  if(isPsd(new Uint8Array(await f.slice(0, 32).arrayBuffer()))){ await importPsd(f, modus, greep); return; }
+  if(isPsd(new Uint8Array(await f.slice(0, 32).arrayBuffer()))){
+    try{ await importPsd(f, modus, greep); }catch(e){ toast(e && e.constructor===Error ? e.message : 'Deze PSD kan niet gelezen worden. Is het bestand wel heel?', true); }
+    return;
+  }
   try{ const r = await importGeindexeerd(f); if(r!==true) importAfbeeldingBestand(f, r && r.pxcm); }catch(e){ importAfbeeldingBestand(f); }
 }
+/* Een PSD die al in de galerij staat. 'herkomst:<id>' onthoudt bij welk bestand
+   een kleed hoort, welke versie daarvan het kent (t = tijd, n = grootte, v =
+   vingerafdruk van de inhoud), hoe oud het kleed toen was (g) en of het bestand
+   is ingelezen (i) of hier geschreven. Zo opent een bestand dat je al had dat
+   kleed in plaats van een kopie, en ziet ⌘S of het intussen veranderd is. Kleden
+   van vóór 1.5.2 hebben alleen 'bestand:<id>': daarvan is de versie niet bekend.
+   Zonder greep (Safari, de knop Importeer) is een bestand niet te herkennen:
+   dan komt er een nieuw kleed. */
+async function inhoudVinger(f){ try{ return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await f.arrayBuffer()))].map(x=>x.toString(16).padStart(2, '0')).join(''); }catch(e){ return ''; } }
+async function zetHerkomst(greep, id, g, f){
+  try{ const i = f ? 1 : 0; f = f || await greep.getFile(); const h = {id, greep, t:f.lastModified, n:f.size, v:await inhoudVinger(f), g, i}; await dbDoe('meta', 'readwrite', s=>s.put(h, 'herkomst:'+id)); }catch(e){}
+}
+// alleen een andere tijd is geen andere versie: Dropbox en een USB-stick ronden die af
+async function zelfdeVersie(h, f){ return h.n===f.size && (h.t===f.lastModified || (!!h.v && h.v===await inhoudVinger(f))); }
+// een koppeling uit de opslag geeft soms nooit antwoord (een plek waar Chrome niet bij mag): na een seconde gaan we zonder verder
+const metGeduld = belofte=>Promise.race([belofte, new Promise(r=>setTimeout(r, 1000))]);
+async function zelfdeBestand(a, b){ try{ return (await metGeduld(a.isSameEntry(b)))===true; }catch(e){ return false; } }
+async function kledenBijBestand(greep){                // de kleden die bij dit bestand horen, het nieuwste eerst
+  const uit = new Map();
+  try{
+    const index = new Map((await galerijLijst()).map(i=>[i.id, i])), soorten = ['bestand:', 'herkomst:'];
+    const sleutels = (await Promise.all(soorten.map(s=>dbDoe('meta', 'readonly', m=>m.getAllKeys(IDBKeyRange.bound(s, s+'\uffff')))))).flat();
+    const kleden = await Promise.all(sleutels.map(async k=>{
+      const id = k.slice(k.indexOf(':')+1), open = doc && doc.id===id ? doc : null, ix = index.get(id) || open;
+      const v = ix && await dbDoe('meta', 'readonly', s=>s.get(k)).catch(()=>null), h = k.startsWith('bestand:') ? {greep:v} : v;
+      if(!h || !h.greep || !await zelfdeBestand(h.greep, greep)) return null;
+      const gemaakt = ix.gemaakt||0, gewijzigd = Math.max(ix.gewijzigd||0, open ? open.gewijzigd : 0);
+      return {id, gemaakt, gewijzigd, t:h.t, n:h.n, v:h.v, g:h.g};
+    }));
+    for(const k of kleden) if(k) uit.set(k.id, k);     // herkomst komt achteraan en wint: die weet ook de versie
+  }catch(e){}
+  return [...uit.values()].sort((a, b)=>b.gewijzigd-a.gewijzigd);
+}
+async function zelfdeKleed(id, d){                     // is dit kleed uit de galerij gelijk aan de ingelezen PSD?
+  const open = doc && doc.id===id && !elders(doc); if(open) rondAf();       // iets dat nog zweeft hoort erbij, en mag niet als gat in de opslag komen
+  const r = open ? docNaarRecord(doc) : await laadRecord(id).catch(()=>null);
+  return !!r && r.w===d.w && r.h===d.h && Math.abs(r.pxcm-d.pxcm)<0.01 && r.palet.join()===d.palet.join() && r.lagen.length===d.lagen.length && r.lagen.every((l, i)=>{
+    const L = d.lagen[i]; if(l.naam!==L.naam || (l.zicht!==false)!==L.zicht || (l.dek===undefined ? 64 : l.dek)!==L.dek) return false;
+    const a = rleDecodeer(l.rle, r.w*r.h); for(let j=0;j<a.length;j++) if(a[j]!==L.data[j]) return false;
+    return true;
+  });
+}
+async function verderMet(k, f, greep){
+  if(!(doc && doc.id===k.id) && !await eerstBewaren()) return true;        // je blijft bij het kleed dat open staat
+  await openDocId(k.id).catch(()=>{}); if(!doc || doc.id!==k.id) return false;     // niet te laden: dan opent het bestand als nieuw kleed
+  if(k.t!==f.lastModified || k.n!==f.size) await zetHerkomst(greep, k.id, Math.min(k.g, k.gewijzigd), f);
+  toast(k.gewijzigd > k.g ? 'Dit bestand stond al in je galerij. Daar zit nieuwer werk in dan in het bestand, dus je gaat daarmee verder.' : 'Dit bestand stond al in je galerij. Je gaat verder met dat kleed.', true);
+  return true;
+}
 async function importPsd(f, modus, greep){
-  let P;
-  try{ P = leesPsd(new Uint8Array(await f.arrayBuffer())); }
-  catch(e){ toast(e && e.message ? e.message : 'Deze PSD kan niet gelezen worden', true); return; }
+  let bekend = greep && (modus==='nieuw' || !doc) ? await kledenBijBestand(greep) : [];
+  for(const k of bekend) if(k.t!==undefined && k.gewijzigd >= k.g && await zelfdeVersie(k, f)){ if(await verderMet(k, f, greep)) return; bekend = bekend.filter(x=>x!==k); }
+  const P = leesPsd(new Uint8Array(await f.arrayBuffer()));
   if(!doc) modus = 'nieuw';
   if(modus==='ref'){                                   // referentie: het platte beeld als PNG
     const q = await P.plat(), c = document.createElement('canvas'); c.width = P.w; c.height = P.h;
@@ -6444,8 +6554,13 @@ async function importPsd(f, modus, greep){
     if(uit.vreemd.size){ bron = null; uit = null; }
   }
   if(!uit) uit = await maak1(!alsNieuw);
-  if(uit.indexen){ if(alsNieuw) await importIndexAlsNieuw(uit.info, uit.indexen, naam); else importIndexAlsLaag(uit.info, uit.indexen); return; }
-  const zet = async u=>{
+  if(uit.indexen){
+    if(!alsNieuw){ importIndexAlsLaag(uit.info, uit.indexen); return; }
+    if(await importIndexAlsNieuw(uit.info, uit.indexen, naam)!==false && greep) await zetHerkomst(greep, doc.id, doc.gewijzigd, f); return;
+  }
+  const heel = !P.meldingen.size && !uit.vreemd.size && !uit.verschil && !uit.samengevoegd;     // alles uit het bestand is overgekomen
+  if(heel) for(const k of bekend) if(await zelfdeKleed(k.id, uit.doc).catch(()=>false)){ k.g = k.gewijzigd; if(await verderMet(k, f, greep)) return; }     // opnieuw bewaard, zelfde beeld
+  const zet = async (u, koppel)=>{
     if(!alsNieuw){                                      // als laag: gecentreerd op het open kleed, kleuren gekoppeld aan zijn palet
       if(doc.lagen.length >= maxLagen()){ toast('Maximaal '+maxLagen()+' lagen bij dit formaat'); return; }
       rondAf();
@@ -6455,24 +6570,25 @@ async function importPsd(f, modus, greep){
       metUndoGroep(()=>{ lagenActie(()=>{ doc.lagen.splice(doc.actief+1, 0, L); doc.actief++; }, L.data.length); selZet(m); });
       zetTool('transformeer'); return;
     }
-    if(doc) await bewaarNu(true);
-    zetDoc(u.doc); bewaarNu();
+    if(!await eerstBewaren()) return;
+    zetDoc(u.doc); bewaarNu(); if(greep) await zetHerkomst(greep, u.doc.id, u.doc.gewijzigd, f);
     // alleen een bestand dat van ons komt én dat zonder verlies terugkwam, mag met ⌘S meteen overschreven worden
-    if(greep && (P.p3k || bron) && !P.meldingen.size && !u.vreemd.size && !u.verschil && !u.samengevoegd) await zetBestandGreep(greep);
-    toast('PSD geopend: '+u.doc.lagen.length+(u.doc.lagen.length===1 ? ' laag, ' : ' lagen, ')+u.doc.palet.length+' kleuren');
+    if(greep && P.p3k && koppel) await zetBestandGreep(greep, u.doc.id);
+    if(bekend.length) toast('Dit bestand is anders dan het kleed in je galerij. Het opent als nieuw kleed, het andere blijft staan.', true);
+    else toast('PSD geopend: '+u.doc.lagen.length+(u.doc.lagen.length===1 ? ' laag, ' : ' lagen, ')+u.doc.palet.length+' kleuren');
   };
   const punten = [...P.meldingen];
   if(uit.samengevoegd) punten.push('er zijn te veel lagen voor dit formaat: de onderste '+(uit.samengevoegd+1)+' zijn samengevoegd');
   if(uit.teVeel) punten.push('er zitten meer dan '+MAX_KLEUREN+' kleuren in: de meest gebruikte blijven, de rest gaat naar de dichtstbijzijnde');
   if(uit.vreemd.size && !uit.teVeel){ let n = 0; uit.vreemd.forEach(v=>n+=v); punten.push(uit.vreemd.size+' kleuren staan niet in het palet ('+n.toLocaleString('nl-NL')+' punten): ze gaan naar de dichtstbijzijnde kleur'); }
   if(uit.verschil>0) punten.push(nlGetal(uit.verschil*100, uit.verschil<0.01 ? 2 : 1)+'% van de punten ziet er anders uit dan in Photoshop');
-  if(!punten.length){ await zet(uit); return; }
+  if(!punten.length){ await zet(uit, heel); return; }
   const vak = maak('div'), ul = maak('ul'); ul.style.paddingLeft = '18px';
   punten.forEach(t=>ul.appendChild(maak('li', '', t)));
   vak.append(maak('p', '', 'Dit verandert er bij het openen:'), ul);
   const knoppen = [{tekst:'Annuleer'}];
-  if(alsNieuw && P.lagen.length && uit.verschil>0) knoppen.push({tekst:'Plat openen (zoals in Photoshop)', actie:()=>{ maak1(true).then(zet); }});
-  knoppen.push({tekst: alsNieuw ? 'Openen met lagen' : 'Als laag toevoegen', primair:true, actie:()=>{ zet(uit); }});
+  if(alsNieuw && P.lagen.length && uit.verschil>0) knoppen.push({tekst:'Plat openen (zoals in Photoshop)', actie:()=>{ maak1(true).then(u=>zet(u, false)); }});
+  knoppen.push({tekst: alsNieuw ? 'Openen met lagen' : 'Als laag toevoegen', primair:true, actie:()=>{ zet(uit, heel); }});
   dialoogOpen(f.name, vak, knoppen);
 }
 
@@ -6481,14 +6597,11 @@ const OP_MAC = !(navigator.maxTouchPoints > 0) && !!(window.matchMedia && matchM
 let bestandGreep = null;            // {id, greep}: het PSD-bestand waar ⌘S naartoe schrijft
 async function zetBestandGreep(greep, id = doc.id){
   bestandGreep = greep ? {id, greep} : null;
-  try{ await dbDoe('meta', 'readwrite', s=> greep ? s.put(greep, 'bestand:'+id) : s.delete('bestand:'+id)); }catch(e){}
+  try{ await dbDoe('meta', 'readwrite', s=> greep ? s.put(greep, 'bestand:'+id) : s.delete('bestand:'+id)); bestandGreep = null; }catch(e){}
 }
-async function leesBestandGreep(){
-  const id = doc.id;
-  if(bestandGreep && bestandGreep.id===id) return bestandGreep.greep;
-  let g = null; try{ g = await dbDoe('meta', 'readonly', s=>s.get('bestand:'+id)); }catch(e){}
-  if(g) bestandGreep = {id, greep:g};
-  return g || null;
+async function leesBestandGreep(id){                 // uit de opslag: een ander venster kan intussen een ander bestand gekozen hebben
+  if(bestandGreep && bestandGreep.id===id) return bestandGreep.greep;         // paste niet in de opslag: dan weet alleen dit venster het
+  try{ return (await dbDoe('meta', 'readonly', s=>s.get('bestand:'+id))) || null; }catch(e){ return null; }
 }
 function downloadBestand(blob, naam){
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = naam;
@@ -6498,37 +6611,87 @@ function downloadBestand(blob, naam){
 async function bewaarOpSchijf(blob, naam){           // vanuit het exportvenster: het bestand is al klaar
   if(!window.showSaveFilePicker){ downloadBestand(blob, naam); return true; }
   let g; try{ g = await showSaveFilePicker({suggestedName:naam}); }catch(e){ if(e.name==='AbortError') return false; downloadBestand(blob, naam); return true; }
-  const w = await g.createWritable(); await w.write(blob); await w.close();
+  try{ const w = await g.createWritable(); await w.write(blob); await w.close(); }
+  catch(e){ toast('Bewaren is niet gelukt: '+(e && e.message ? e.message : e), true); return false; }
   toast('Bewaard als '+g.name); return true;
 }
-let bewaarPsdBezig = false;
-async function bewaarPsd(alsNieuw){                  // ⌘S en ⇧⌘S
-  if(!doc || bewaarPsdBezig) return;
-  bewaarPsdBezig = true;
+let bewaarPsdBezig = false, bewaarPsdNu = null, bewaarPsdNog = null;       // de kopie die nu geschreven wordt, en die van een tweede ⌘S daarna
+async function isWeg(g){ try{ await metGeduld(g.getFile()); return false; }catch(e){ return e.name==='NotFoundError'; } }
+/* Zou PAINT 3K zelf precies dit bestand schrijven? Alleen dan gaat er met ⌘S niets
+   verloren. Een ander programma laat altijd iets achter (een masker, een effect, een
+   zachte rand), ook als het kleed er hier hetzelfde uitziet. */
+async function vanOns(f){
   try{
-    rondAf();
-    const d = doc, naam = veiligeNaam(d.naam)+'.psd';
-    let g = null;
+    toast('PSD wordt nagekeken…');
+    const P = leesPsd(new Uint8Array(await f.arrayBuffer())); if(!P.p3k) return false;
+    const u = await psdNaarDoc(P, '', {plat:false}), b = await maakPsd({r:{x0:0, y0:0, w:P.w, h:P.h}, naam:P.p3k.naam, vast:{d:u.doc, idx:u.idx}, voortgang:()=>adem(), geannuleerd:()=>false});
+    const v = b.size===f.size && await inhoudVinger(f); return !!v && v===await inhoudVinger(b);
+  }catch(e){ return false; }
+}
+async function isVeranderd(g, d){                    // waarom ⌘S eerst iets moet vragen; '' = niets aan de hand
+  let f, h; try{ f = await metGeduld(g.getFile()); h = await dbDoe('meta', 'readonly', s=>s.get('herkomst:'+d.id)); }catch(e){}
+  if(!f || !h || !await zelfdeBestand(h.greep, g)) return 'onbekend';      // gekoppeld vóór 1.5.2, of het bestand geeft geen antwoord
+  return !await zelfdeVersie(h, f) ? 'veranderd' : h.i && !await vanOns(f) ? 'ander' : '';
+}
+function vraagOverschrijven(g, d, wat){
+  let gekozen = false;
+  const naam = g.name, vak = maak('div'), dan = f=>()=>{ gekozen = true; if(doc===d) f(); else toast('Niet bewaard: er staat intussen een ander kleed open', true); };
+  vak.appendChild(maak('p', '', wat==='veranderd'
+    ? '"'+naam+'" is veranderd sinds je het hier opende of bewaarde. Misschien in een ander programma, of vanuit een ander kleed in je galerij. Overschrijf je het bestand, dan ben je die versie kwijt.'
+    : wat==='ander' ? '"'+naam+'" is het laatst bewaard door een ander programma. Dingen die PAINT 3K niet kent, zoals maskers, effecten en zachte randen, zitten niet in dit kleed. Overschrijf je het bestand, dan ben je die kwijt.'
+    : 'PAINT 3K weet niet of "'+naam+'" nog hetzelfde is als toen je het hier opende of bewaarde. Dat houdt het pas bij vanaf versie 1.5.2. Overschrijf je het bestand, dan ben je kwijt wat er nu in staat.'));
+  dialoogOpen(wat==='veranderd' ? 'Dit bestand is intussen veranderd' : 'Dit bestand overschrijven?', vak, [{tekst:'Annuleer'}, {tekst:'Overschrijf', gevaar:true, actie:dan(()=>{ bewaarPsd(false, g); })}, {tekst:'Bewaar als nieuw bestand', primair:true, actie:dan(()=>{ bewaarPsd(true); })}],
+    ()=>{ if(!gekozen) toast('Niet bewaard in "'+naam+'"', true); });
+}
+function psdKopie(){                                  // meteen een kopie: terwijl er geschreven wordt kun je doortekenen of een ander kleed openen
+  rondAf(); verzekerComposiet(); const d = doc;
+  return {d, vast:{d:Object.assign({}, d, {palet:d.palet.slice(), lagen:d.lagen.map(L=>Object.assign({}, L, {data:L.data.slice()}))}), idx:samenIdx.slice()}, stand:standVan(d), galerij:bewaarNu(true)};
+}
+async function bewaarPsd(alsNieuw, zeker, kopie){           // ⌘S en ⇧⌘S; zeker = het bestand waarbij je op Overschrijf klikte
+  if(!doc && !kopie) return;
+  if(bewaarPsdBezig){                                // er wordt nog geschreven: is er sindsdien iets veranderd, dan daarna nog een keer
+    const nee = alsNieuw || (bewaarPsdNog && bewaarPsdNog.d.id!==doc.id), vorige = bewaarPsdNog || bewaarPsdNu;      // er kan er maar één wachten
+    if(!nee){ rondAf(); if(!(vorige && vorige.d===doc && vorige.stand===standVan(doc))) bewaarPsdNog = psdKopie(); }
+    toast('Er wordt nog een bestand bewaard.'+(nee ? ' Probeer het zo nog eens.' : bewaarPsdNog ? ' Daarna bewaart PAINT 3K meteen opnieuw.' : ''), true); return;
+  }
+  bewaarPsdBezig = true; let klaar = false;
+  try{
+    const {d, vast, galerij} = bewaarPsdNu = kopie || psdKopie();
+    await metGeduld(galerij);                        // eerst de galerij: die mag niet achterlopen op het bestand
+    const naam = veiligeNaam(d.naam)+'.psd';
+    let g = null, gekozen = !!zeker;
     if(window.showSaveFilePicker){                   // eerst de toestemming, dan pas rekenen: de browser wil dit direct na de toets
-      g = alsNieuw ? null : await leesBestandGreep();
-      if(g && (await g.queryPermission({mode:'readwrite'}))!=='granted' && (await g.requestPermission({mode:'readwrite'}))!=='granted') return;
+      g = zeker || (alsNieuw ? null : await leesBestandGreep(d.id));
+      const mag = g && await metGeduld(g.queryPermission({mode:'readwrite'}));
+      if(mag && mag!=='granted' && (await g.requestPermission({mode:'readwrite'}))!=='granted') return;
+      if(g && (!mag || await isWeg(g))){ toast('"'+g.name+'" staat niet meer op zijn plek. Kies waar je het kleed wilt bewaren.', true); g = null; }
       if(!g){
-        try{ g = await showSaveFilePicker({suggestedName:naam, types:[{description:'Photoshop', accept:{'image/vnd.adobe.photoshop':['.psd']}}]}); }
+        if(kopie){                                   // van een tweede ⌘S: zonder toets mag de browser geen plek vragen
+          if(!(leesStempel(d.id) < 0)) toast('Niet bewaard: druk nog eens op ⌘S en kies een plek voor "'+d.naam+'"', true);
+          return;
+        }
+        try{ g = await showSaveFilePicker({suggestedName:naam, types:[{description:'Photoshop', accept:{'image/vnd.adobe.photoshop':['.psd']}}]}); gekozen = true; }
         catch(e){ if(e.name==='AbortError') return; throw e; }
       }
     }
-    if(doc!==d){ toast('Niet bewaard: er staat intussen een ander kleed open', true); return; }
+    const wat = g && !gekozen ? await isVeranderd(g, d) : '';
+    if(wat){ if(doc===d) vraagOverschrijven(g, d, wat); else toast('Niet bewaard: er staat intussen een ander kleed open', true); return; }
     toast('PSD wordt gemaakt…');
-    verzekerComposiet();                             // een kopie: tijdens het rekenen kun je doortekenen of een ander kleed openen
-    const vast = {d:Object.assign({}, d, {palet:d.palet.slice(), lagen:d.lagen.map(L=>Object.assign({}, L, {data:L.data.slice()}))}), idx:samenIdx.slice()};
-    const blob = await maakPsd({r:{x0:0, y0:0, w:d.w, h:d.h}, naam:d.naam, vast, voortgang:()=>adem(), geannuleerd:()=>false});
-    if(!g){ downloadBestand(blob, naam); toast('PSD staat in Downloads: '+naam); return; }
-    const w = await g.createWritable(); await w.write(blob); await w.close();
-    await zetBestandGreep(g, d.id);
-    toast('Bewaard: '+g.name+' · '+maatTekstBestand(blob.size));
+    const blob = await maakPsd({r:{x0:0, y0:0, w:vast.d.w, h:vast.d.h}, naam:d.naam, vast, voortgang:()=>adem(), geannuleerd:()=>false});
+    if(!g){ downloadBestand(blob, naam); toast('PSD staat in Downloads: '+naam); }
+    else{
+      const w = await g.createWritable(); await w.write(blob); await w.close();
+      await zetBestandGreep(g, d.id); await zetHerkomst(g, d.id, vast.d.gewijzigd);
+      const mis = kopie && kopie.mis; toast('Bewaard: '+g.name+' · '+maatTekstBestand(blob.size)+(mis ? '. Let op: "'+mis+'" is niet bewaard.' : ''), !!mis);
+    }
+    klaar = true;
   }catch(e){ toast('Bewaren als PSD mislukt: '+(e && e.message ? e.message : e), true); }
-  finally{ bewaarPsdBezig = false; }
+  finally{
+    const nu = bewaarPsdNu, nog = bewaarPsdNog; bewaarPsdBezig = false; bewaarPsdNu = bewaarPsdNog = null;
+    if(nog && (klaar || nog.d.id!==nu.d.id)){ nog.mis = klaar ? '' : nu.d.naam; bewaarPsd(false, null, nog); }         // zonder await: anders blijft elke kopie in het geheugen
+  }
 }
+function meerBestanden(n){ if(n>1) toast('PAINT 3K opent één bestand tegelijk. '+(n===2 ? 'Het andere bestand is' : 'De andere '+(n-1)+' zijn')+' niet geopend.', true); }
 async function openKiezer(){                         // ⌘O
   if(!window.showOpenFilePicker){ bestandKies('nieuw'); return; }
   let g; try{ [g] = await showOpenFilePicker(); }catch(e){ return; }
@@ -6544,16 +6707,17 @@ document.addEventListener('dragleave', e=>{ if(heeftBestand(e) && --sleepTeller<
 document.addEventListener('drop', e=>{
   if(!heeftBestand(e)) return;
   e.preventDefault(); sleepTeller = 0; document.body.classList.remove('sleept');
-  const f = e.dataTransfer.files[0]; if(!f) return;
+  const f = e.dataTransfer.files[0], n = e.dataTransfer.files.length; if(!f) return;
   const item = [...e.dataTransfer.items].find(i=>i.kind==='file');
   const greep = item && item.getAsFileSystemHandle ? item.getAsFileSystemHandle().catch(()=>null) : Promise.resolve(null);   // meteen opvragen, na een await is e.dataTransfer leeg
-  greep.then(g=>openBestand(f, e.altKey && doc ? 'laag' : 'nieuw', g && g.kind==='file' ? g : null));
+  greep.then(g=>openBestand(f, e.altKey && doc && el('galerijScherm').hidden ? 'laag' : 'nieuw', g && g.kind==='file' ? g : null)).then(()=>meerBestanden(n)).catch(()=>toast('Dit bestand kan niet geopend worden', true));
 });
 const startKlaar = start();         // vóór launchQueue: Chrome geeft een klaarstaand bestand meteen door
 // dubbelklik in Finder (alleen als de app via Chrome geïnstalleerd is)
-if('launchQueue' in window) launchQueue.setConsumer(async p=>{
+let vanFinder = startKlaar;         // om de beurt: het tweede bestand wacht tot het eerste er staat
+if('launchQueue' in window) launchQueue.setConsumer(p=>{
   if(!p.files || !p.files.length) return;
-  await startKlaar; const g = p.files[0]; openBestand(await g.getFile(), 'nieuw', g);
+  vanFinder = vanFinder.then(async ()=>{ const g = p.files[0]; await openBestand(await g.getFile(), 'nieuw', g); meerBestanden(p.files.length); }).catch(()=>toast('Dit bestand kan niet geopend worden', true));
 });
 // trackpad: Safari meldt knijpen als gesture-gebeurtenis, Chrome als wiel met ctrlKey (dat werkte al)
 let knijpSchaal = 1;
