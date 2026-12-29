@@ -5626,7 +5626,9 @@ async function galNotitieBij(aantal){
   const laat = aantal > 0 && (dagen===null || dagen > 14);
   const delen = [];
   if(aantal > 0) delen.push('Laatste reservekopie: '+(dagen===null ? 'nog nooit' : dagen===0 ? 'vandaag' : dagen===1 ? 'gisteren' : dagen+' dagen geleden')+(laat ? ' — tik op Reservekopie en bewaar het bestand in Bestanden of iCloud.' : '.'));
-  if(/\/2\/?(index\.html)?$/.test(location.pathname)) delen.push('<b>Dit is het oude bèta-adres.</b> PAINT 3K staat nu op het hoofdadres koentaselaar.github.io/weefstudio. Maak hier een reservekopie, zet de app vanaf het hoofdadres op je beginscherm en importeer daar het bestand; deze bèta kun je daarna van het beginscherm halen.');
+  if(/\/2\/?(index\.html)?$/.test(location.pathname)) delen.push('<b>Dit is de bèta, om nieuwe dingen eerst te proberen.</b> De gewone app staat op koentaselaar.github.io/weefstudio.'
+    +(navigator.standalone ? ' Op je beginscherm heeft de bèta een eigen galerij. Kleden uit de gewone app haal je hierheen met een reservekopie: daar maken, hier importeren.'
+    : navigator.standalone===false && navigator.maxTouchPoints > 1 ? ' Zet je de bèta op je beginscherm, dan begint hij daar met een lege galerij. Doe dat dus het liefst voor je gaat tekenen.' : ''));
   vak.innerHTML = delen.join('<br>');
   vak.classList.toggle('let', laat);
   vak.hidden = !delen.length;
@@ -8359,7 +8361,7 @@ setTimeout(()=>{
   let gezien = true; try{ gezien = !!localStorage.getItem('ws2_hint_beginscherm'); }catch(e){}
   if(!los && iPad && location.protocol==='https:' && !gezien){
     try{ localStorage.setItem('ws2_hint_beginscherm', '1'); }catch(e){}
-    toast('Tip: zet de app op je beginscherm (Deel › Zet op beginscherm). Dan is hij schermvullend, werkt hij offline en bewaart Safari je werk blijvend.', true);
+    toast('Tip: zet de app op je beginscherm voor je gaat tekenen (Deel › Zet op beginscherm). Daar werkt hij offline en blijft je werk bewaard, in een eigen galerij.', true);
   }
 }, 4000);
 // ===== openen: één ingang voor bestandskiezer, slepen, plakken en dubbelklik in Finder =====
@@ -9416,6 +9418,7 @@ function foutLog(melding, detail){
   if(!foutlogGemeld){ foutlogGemeld = true; try{ toast('Er ging iets mis; de details staan in Acties › Help › Foutlog', true); }catch(e){} }
 }
 window.addEventListener('error', e=>{
+  if(!e.error && !e.filename && !e.lineno && /^script error/i.test(e.message)) return;      // een scriptje van de browser zelf, zoals bij de deelknop van Safari
   const st = e.error && e.error.stack ? e.error.stack.split('\n').slice(0, 4).join(' | ') : '';
   foutLog(e.message || 'fout', (e.filename || '').replace(/^.*\//, '')+':'+(e.lineno || 0)+' '+st);
 });
