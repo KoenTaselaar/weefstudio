@@ -666,7 +666,7 @@ const PXCM_STANDAARD = 14;        // Koens werkresolutie: ±14 rasterpunten per 
 const MAX_PX = 16e6;              // iPad Safari kan geen canvas boven ±16,7 miljoen px aan
 const MAX_ZIJDE = 9000;           // langste zijde in rasterpunten
 const UNDO_BUDGET = 200e6;        // geheugen voor ongedaan-stappen (bytes)
-const APP_VERSIE = '1.6';
+const APP_VERSIE = '1.6.1';
 const APP_NAAM = 'PAINT 3K';
 
 const BAYER = (()=>{
@@ -1465,6 +1465,23 @@ function stempel(x, y, maat, vorm, kleur){
     span(y0+q[0], x0+q[1], x0+q[2], kleur);
   }
 }
+let baanVan = new Int32Array(512), baanTot = new Int32Array(512);
+function kwastBaan(n, px, py, maat, vorm, kleur){
+  const rijen = kwastRijen(vorm||'blok', maat), c = Math.floor((maat-1)/2), ya = py(0), yb = py(n);
+  const boven = Math.min(ya, yb)-c, hoog = Math.abs(yb-ya)+maat;
+  if(baanVan.length < hoog){ baanVan = new Int32Array(hoog*2); baanTot = new Int32Array(hoog*2); }
+  baanVan.fill(1e9, 0, hoog); baanTot.fill(-1e9, 0, hoog);
+  for(let k=0;k<=n;k++){
+    const x = px(k)-c, y = py(k)-c-boven;
+    for(let i=0;i<rijen.length;i++){
+      const q = rijen[i], r = y+q[0], a = x+q[1], b = x+q[2];
+      if(a<baanVan[r]) baanVan[r] = a;
+      if(b>baanTot[r]) baanTot[r] = b;
+    }
+  }
+  for(let r=0;r<hoog;r++) if(baanTot[r]>=baanVan[r]) span(boven+r, baanVan[r], baanTot[r], kleur);
+}
+const schuinePen = vorm=>vorm==='schuin1' || vorm==='schuin2';
 function lijn(x0,y0,x1,y1,maat,vorm,kleur){
   const dx = x1-x0, dy = y1-y0;
   const n = Math.max(Math.abs(dx), Math.abs(dy));
@@ -1472,9 +1489,8 @@ function lijn(x0,y0,x1,y1,maat,vorm,kleur){
     for(let k=0;k<=n;k++) zetPixel(x0 + Math.round(dx*k/n||0), y0 + Math.round(dy*k/n||0), kleur);
     return;
   }
-  const stap = (vorm==='schuin1'||vorm==='schuin2') ? 1 : Math.max(1, maat>>1);
-  for(let k=0;k<n;k+=stap) stempel(x0 + Math.round(dx*k/n), y0 + Math.round(dy*k/n), maat, vorm, kleur);
-  stempel(x1, y1, maat, vorm, kleur);
+  if(!n || schuinePen(vorm)) for(let k=0;k<=n;k++) stempel(x0 + Math.round(dx*k/n||0), y0 + Math.round(dy*k/n||0), maat, vorm, kleur);
+  else kwastBaan(n, k=>x0 + Math.round(dx*k/n), k=>y0 + Math.round(dy*k/n), maat, vorm, kleur);
 }
 function rechthoek(x0,y0,x1,y1,maat,vorm,kleur){
   lijn(x0,y0,x1,y0,maat,vorm,kleur); lijn(x1,y0,x1,y1,maat,vorm,kleur);
@@ -1487,6 +1503,11 @@ function rechthoekGevuld(x0,y0,x1,y1,kleur){
 function ellips(x0,y0,x1,y1,maat,vorm,kleur){
   const cx=(x0+x1)/2, cy=(y0+y1)/2, rx=Math.abs(x1-x0)/2, ry=Math.abs(y1-y0)/2;
   if(rx<1 && ry<1){ stempel(Math.round(cx), Math.round(cy), maat, vorm, kleur); return; }
+  if(maat>1 && !schuinePen(vorm)){
+    const n = Math.ceil(Math.PI*Math.max(rx, ry)), hoek = k=>(k/n-.5)*Math.PI;
+    for(const kant of [1, -1]) kwastBaan(n, k=>Math.round(cx + kant*Math.cos(hoek(k))*rx), k=>Math.round(cy + Math.sin(hoek(k))*ry), maat, vorm, kleur);
+    return;
+  }
   const omtrek = Math.PI*(3*(rx+ry) - Math.sqrt((3*rx+ry)*(rx+3*ry)));
   const n = Math.max(16, Math.ceil(omtrek / Math.max(1, maat>>1)));
   let vx = Math.round(cx+rx), vy = Math.round(cy);
@@ -9214,6 +9235,24 @@ async function zelftest(){
       }
     };
     const kleurIds = ['langs', 'dwars', 'richting', 'kras', 'rand', 'ikat', 'ruil', 'invert'];
+    await test('Dikke lijnen, vormen en de gum: gladde randen zonder kartels', ()=>kleurProef((L, trek)=>{
+      const lijnen = [[[10, 24], [52, 24]], [[30, 9], [30, 38]], [[11, 10], [50, 36]], [[50, 12], [22, 33]]];
+      for(const [stift, kwast] of [['lijn', 'rond'], ['lijn', 'blok'], ['potlood', 'rond'], ['potlood', 'blok'], ['gum', 'blok']]) for(const maat of [6, 15]) for(const [van, tot] of lijnen){
+        const gum = stift==='gum', onder = gum ? 3 : LEEG, dx = tot[0]-van[0], dy = tot[1]-van[1], n = Math.max(Math.abs(dx), Math.abs(dy));
+        Object.assign(inst, {tool:gum ? 'gum' : 'stift', stift:gum ? 'potlood' : stift, kwast, maat});
+        L.data.fill(onder); trek([van, tot]); const echt = L.data.slice();
+        L.data.fill(onder); beginHandeling(L, {dek:64}); for(let k=0;k<=n;k++) stempel(van[0]+Math.round(dx*k/n), van[1]+Math.round(dy*k/n), maat, kwast, gum ? LEEG : 2);
+        const m = telVerschil(L, echt); if(m || !ietsGezet) return stift+' '+kwast+' '+maat+' van '+van+' naar '+tot+': '+m+' punten anders';
+      }
+      for(const maat of [12, 26]){
+        Object.assign(inst, {tool:'stift', stift:'ellips', kwast:'rond', gevuld:false, maat});
+        L.data.fill(LEEG); trek([[12, 4], [52, 44]]);
+        for(let y=0;y<48;y++) for(let x=0;x<64;x++){
+          const ver = Math.abs(Math.hypot(x-32.5, y-24.5)-20)-maat/2;      // hoe ver buiten de echte ring
+          if(L.data[y*64+x]===LEEG ? ver<-.6 : ver>.6) return 'cirkel '+maat+' klopt niet bij '+x+','+y;
+        }
+      }
+    }));
     await test('Kleurstiften: elke dikte klopt, alleen gekozen kleuren, en langs gaat verder waar hij ophield', ()=>kleurProef((L, trek)=>{
       for(const id of kleurIds.slice(0, 6)) for(const maat of [1, 6, 15]){
         L.data.fill(LEEG); inst.stift = id; Object.assign(kleurstand[id], {maat}, id==='ikat' ? {rafel:0} : {});
